@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Verify deployment URL
+        env:
+          ASTRO_SITE: ${{ vars.ASTRO_SITE }}
+        run: |
+          if [ -z "$ASTRO_SITE" ]; then
+            echo "::error::Set the repository variable ASTRO_SITE (for example https://username.github.io) before deploying."
+            exit 1
+          fi
+
+      - name: Build site
+        run: yarn build
+        env:
+          # Set these as repository variables in Settings → Secrets and variables → Actions.
+          # ASTRO_SITE: site origin, e.g. https://username.github.io
+          # ASTRO_BASE: project-page base path, e.g. /repo-name (leave empty for user/org pages)
+          ASTRO_SITE: ${{ vars.ASTRO_SITE }}
+          ASTRO_BASE: ${{ vars.ASTRO_BASE || '' }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+---
+import { parseBibtex } from '@utils/bibtex';
+
+import bibRaw from '../../data/papers.bib?raw';
+import PublicationDetailView from '../../views/PublicationDetailView.astro';
+
+export async function getStaticPaths() {
+  return parseBibtex(bibRaw).map((entry) => ({ params: { key: entry.key } }));
+}
+
+const { key } = Astro.params;
+---
+
+<PublicationDetailView lang="zh" entryKey={key} />

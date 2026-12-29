@@ -1,0 +1,102 @@
+---
+import { site } from '@config/site';
+
+import type { Lang } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<div class="editorial-rule" aria-hidden="true">
+  <svg class="rule-glyph" viewBox="0 0 64 64" fill="none">
+    <path
+      d="M13 42 26 25l12 14 13-21"
+      stroke="currentColor"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <circle cx="13" cy="42" r="4.2" fill="currentColor"></circle>
+    <circle cx="26" cy="25" r="3.2" fill="currentColor"></circle>
+    <circle cx="38" cy="39" r="3.2" fill="currentColor"></circle>
+    <circle cx="51" cy="18" r="4.6" fill="currentColor"></circle>
+    <path d="M8 51h48" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".35"
+    ></path>
+  </svg>
+  <span class="rule-line"></span>
+  <div class="rule-brand">
+    <span class="rule-mark">{site.brand.mark}</span>
+    <span class="rule-caption">{t.footer.brandLine}</span>
+  </div>
+</div>
+
+<style>
+  .editorial-rule {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 68px;
+    color: var(--wine-deep);
+  }
+
+  .rule-glyph {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    color: var(--wine-deep);
+  }
+
+  .rule-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(94, 0, 0, 0.24);
+  }
+
+  .rule-brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    color: var(--wine-deep);
+  }
+
+  .rule-mark {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.065em;
+  }
+
+  .rule-caption {
+    color: #7c6966;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .editorial-rule {
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .rule-glyph {
+      width: 42px;
+      height: 42px;
+    }
+
+    .rule-mark {
+      font-size: 32px;
+    }
+
+    .rule-caption {
+      display: none;
+    }
+  }
+</style>

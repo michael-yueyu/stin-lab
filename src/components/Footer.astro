@@ -1,0 +1,392 @@
+---
+import { site } from '@config/site';
+import { getAuthors, getTitle, getVenue, getYear, parseBibtex } from '@utils/bibtex';
+
+import { announcements } from '../data/announcements';
+import bibRaw from '../data/papers.bib?raw';
+import { lab } from '../i18n/content';
+import { type Lang, localizedHref } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+const papers = parseBibtex(bibRaw)
+  .sort((a, b) => getYear(b) - getYear(a))
+  .slice(0, 3);
+const updates = [...announcements]
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  .slice(0, 3);
+
+const formatUpdateDate = (value: string) => {
+  const date = new Date(`${value}T00:00:00`);
+  if (lang === 'zh') return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}`;
+  return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(date);
+};
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <section aria-labelledby="footer-publications">
+        <h2 class="footer-heading" id="footer-publications">{t.footer.publications}</h2>
+        <div class="footer-papers">
+          {
+            papers.map((entry) => (
+              <article class="footer-paper">
+                <a
+                  class="footer-paper-title"
+                  href={localizedHref(lang, `/publications/${entry.key}/`)}
+                >
+                  {getTitle(entry)}
+                </a>
+                <p class="footer-paper-authors">{getAuthors(entry)}</p>
+                <p class="footer-paper-venue">
+                  <em>{getVenue(entry)}</em>
+                  {getYear(entry) > 0 ? `, ${getYear(entry)}` : ''}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+        <a class="footer-more" href={localizedHref(lang, '/publications/')}>
+          {t.footer.more}
+          <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section aria-labelledby="footer-news">
+        <h2 class="footer-heading" id="footer-news">{t.footer.news}</h2>
+        <div class="footer-updates">
+          {
+            updates.map((entry) => (
+              <article class="footer-update">
+                <h3 class="footer-update-title">{entry.title[lang]}</h3>
+                <p class="footer-update-date">{formatUpdateDate(entry.date)}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="footer-contact">
+        <h2 class="footer-heading" id="footer-contact">{t.footer.contact}</h2>
+        <a class="footer-email" href={`mailto:${site.author.email}`}>{site.author.email}</a>
+        <p class="footer-affiliation">{site.author.affiliation[lang]}</p>
+        {site.author.office && <p class="footer-office">{site.author.office}</p>}
+        <p class="footer-contact-copy">{t.footer.contactCopy}</p>
+        <ul class="footer-socials">
+          {
+            site.socials.map((link) => (
+              <li>
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label[lang]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-identity">
+        <a class="footer-brand" href={localizedHref(lang, '/')} aria-label={t.a11y.brandHome}>
+          <span class="footer-brand-mark" aria-hidden="true">{site.brand.mark}</span>
+          <span class="footer-brand-text">
+            <strong>{lab.shortName[lang]}</strong>
+            <span>{t.footer.brandLine}</span>
+          </span>
+        </a>
+        <p class="footer-copyright">
+          © {year}
+          {lab.shortName[lang]}. {t.footer.rights}
+        </p>
+        <p class="footer-credit" set:html={site.footer.text[lang]} />
+      </div>
+      <a class="footer-top-link" href="#top">
+        {t.a11y.backToTop}
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 72px 0 34px;
+    background: var(--wine);
+    color: var(--cream);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.78fr 1fr;
+    gap: 60px;
+  }
+
+  .site-footer a {
+    color: inherit;
+  }
+
+  .footer-heading {
+    margin: 0 0 22px;
+    color: var(--cream);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .footer-papers {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+
+  .footer-paper-title {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--cream);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: opacity 0.2s ease;
+  }
+
+  .footer-paper-title:hover {
+    color: var(--cream);
+    opacity: 0.8;
+  }
+
+  .footer-paper-authors {
+    margin: 0 0 2px;
+    color: rgba(248, 244, 235, 0.86);
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .footer-paper-venue {
+    margin: 0;
+    color: rgba(248, 244, 235, 0.7);
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .footer-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 22px;
+    color: var(--cream);
+    font-size: 12.5px;
+    font-style: italic;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: opacity 0.2s ease;
+  }
+
+  .footer-more:hover {
+    color: var(--cream);
+    opacity: 0.8;
+  }
+
+  .footer-updates {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+
+  .footer-update-title {
+    margin: 0 0 4px;
+    color: var(--cream);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .footer-update-date {
+    margin: 0;
+    color: rgba(248, 244, 235, 0.75);
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .footer-email {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--cream);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-email:hover {
+    color: var(--cream);
+    opacity: 0.82;
+  }
+
+  .footer-affiliation,
+  .footer-office {
+    margin: 0 0 5px;
+    color: rgba(248, 244, 235, 0.82);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .footer-office {
+    color: rgba(248, 244, 235, 0.65);
+  }
+
+  .footer-contact-copy {
+    max-width: 300px;
+    margin: 15px 0 0;
+    color: rgba(248, 244, 235, 0.82);
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-socials a {
+    color: rgba(248, 244, 235, 0.86);
+    font-size: 11.5px;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-socials a:hover {
+    color: var(--cream);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 58px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(248, 244, 235, 0.22);
+  }
+
+  .footer-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 5px;
+    color: var(--cream);
+  }
+
+  .footer-brand:hover {
+    color: var(--cream);
+    opacity: 0.85;
+  }
+
+  .footer-brand-mark {
+    color: var(--cream);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.06em;
+  }
+
+  .footer-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: rgba(248, 244, 235, 0.78);
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-brand-text strong {
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .footer-copyright,
+  .footer-credit {
+    margin: 0;
+    color: rgba(248, 244, 235, 0.72);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .footer-credit :global(a) {
+    color: var(--cream);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-top-link {
+    flex: none;
+    padding-bottom: 2px;
+    color: rgba(248, 244, 235, 0.86);
+    font-size: 11.5px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-top-link:hover {
+    color: var(--cream);
+  }
+
+  @media (max-width: 1000px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 42px 38px;
+    }
+
+    .footer-grid > section:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .site-footer {
+      padding: 52px 0 28px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      margin-top: 46px;
+      padding-top: 24px;
+    }
+  }
+</style>

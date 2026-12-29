@@ -1,0 +1,46 @@
+---
+import { PublicationBrowser } from '@components/publications/PublicationBrowser';
+import { site } from '@config/site';
+import Base from '@layouts/Base.astro';
+import { parseBibtex } from '@utils/bibtex';
+
+import bibRaw from '../data/papers.bib?raw';
+import { publicationAbstracts } from '../data/publication-abstracts';
+import { directions } from '../i18n/content';
+import type { Lang } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const entries = parseBibtex(bibRaw);
+const detailBase = `${site.base}${lang === 'en' ? '/en' : ''}`;
+const directionOptions = directions.map((direction) => ({
+  id: direction.id,
+  number: direction.number,
+  title: direction.title[lang],
+  description: direction.description[lang],
+}));
+---
+
+<Base
+  lang={lang}
+  title={`${t.nav.publications} | ${t.meta.siteName}`}
+  description={t.publications.metaDescription}
+>
+  <div class="container">
+    <PublicationBrowser
+      client:load
+      entries={entries}
+      heading={t.nav.publications}
+      directions={directionOptions}
+      abstracts={publicationAbstracts}
+      detailBase={detailBase}
+      lang={lang}
+      selfName="Yue Yu"
+    />
+  </div>
+</Base>

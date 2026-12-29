@@ -1,0 +1,271 @@
+---
+import EditorialRule from '@components/EditorialRule.astro';
+import Base from '@layouts/Base.astro';
+
+import { projects } from '../data/projects';
+import { directions } from '../i18n/content';
+import type { Lang } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const startOf = (period: string) => {
+  const [year, month] = period.slice(0, 7).split('.').map(Number);
+  return year * 100 + month;
+};
+
+const groups = directions
+  .map((direction) => ({
+    direction,
+    items: projects
+      .filter((project) => project.direction === direction.id)
+      .sort((a, b) => {
+        if (a.status !== b.status) return a.status === 'active' ? -1 : 1;
+        return startOf(b.period) - startOf(a.period);
+      }),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<Base
+  lang={lang}
+  title={`${t.nav.projects} | ${t.meta.siteName}`}
+  description={t.projects.metaDescription}
+>
+  <div class="listing-shell">
+    <div class="container">
+      <header class="listing-header">
+        <h1>{t.projects.heading}</h1>
+        <p>{t.projects.description}</p>
+      </header>
+
+      <EditorialRule lang={lang} />
+
+      <div class="project-groups">
+        {
+          groups.map(({ direction, items }) => (
+            <section
+              class="pub-direction project-group"
+              id={`direction-${direction.id}`}
+              aria-labelledby={`project-direction-title-${direction.id}`}
+            >
+              <header class="pub-direction-head">
+                <span class="pub-direction-index" aria-hidden="true">
+                  {direction.number}
+                </span>
+                <div class="pub-direction-copy">
+                  <div class="pub-direction-title-row">
+                    <h2 id={`project-direction-title-${direction.id}`}>{direction.title[lang]}</h2>
+                    <span class="pub-direction-count">
+                      {t.projects.count(
+                        items.length,
+                        items.filter((item) => item.status === 'active').length,
+                      )}
+                    </span>
+                  </div>
+                  <p>{direction.description[lang]}</p>
+                </div>
+              </header>
+
+              <div class="grants">
+                {items.map((project) => (
+                  <article class="grant">
+                    <div class="grant-main">
+                      <p class="grant-funder">{project.funder[lang]}</p>
+                      <h3 class="grant-title">{project.title[lang]}</h3>
+                      {project.grantId && (
+                        <p class="grant-id">
+                          {t.projects.grantNo} {project.grantId}
+                        </p>
+                      )}
+                    </div>
+
+                    <dl class="grant-facts">
+                      <div class="grant-fact grant-fact--amount">
+                        <dt>{t.projects.amount}</dt>
+                        <dd>{project.amount[lang]}</dd>
+                      </div>
+                      <div class="grant-fact">
+                        <dt>{t.projects.period}</dt>
+                        <dd>{project.period}</dd>
+                      </div>
+                      <div class="grant-fact">
+                        <dt>{t.projects.role}</dt>
+                        <dd>{project.role === 'pi' ? t.projects.pi : t.projects.coPi}</dd>
+                      </div>
+                      <div class="grant-fact">
+                        <dt>{t.projects.status}</dt>
+                        <dd>
+                          <span
+                            class:list={[
+                              'status-pill',
+                              project.status === 'active' ? 'is-active' : 'is-completed',
+                            ]}
+                          >
+                            {project.status === 'active' ? t.projects.active : t.projects.completed}
+                          </span>
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .project-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 76px;
+  }
+
+  .project-group {
+    scroll-margin-top: calc(var(--header-height) + 26px);
+  }
+
+  .grants {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grant {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+    align-items: start;
+    gap: 54px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .grant-main {
+    min-width: 0;
+  }
+
+  .grant-funder {
+    margin: 0 0 10px;
+    color: var(--wine);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .grant-title {
+    max-width: 720px;
+    margin: 0 0 11px;
+    color: var(--wine-deep);
+    font-size: clamp(1.22rem, 1.7vw, 1.48rem);
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .grant-id {
+    margin: 0;
+    color: #a0948e;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  .grant-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 24px;
+    margin: 0;
+    padding-top: 2px;
+  }
+
+  .grant-fact {
+    min-width: 0;
+  }
+
+  .grant-fact dt {
+    margin: 0 0 5px;
+    color: #a39791;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .grant-fact dd {
+    margin: 0;
+    color: #40312e;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .grant-fact--amount dd {
+    color: var(--wine);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .status-pill::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .status-pill.is-active {
+    background: rgba(160, 36, 55, 0.1);
+    color: var(--wine);
+  }
+
+  .status-pill.is-completed {
+    background: #f1ece4;
+    color: #7d706b;
+  }
+
+  @media (max-width: 860px) {
+    .project-groups {
+      gap: 56px;
+    }
+
+    .grant {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 24px 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grant-title {
+      font-size: 1.16rem;
+    }
+
+    .grant-facts {
+      gap: 15px 18px;
+    }
+  }
+</style>

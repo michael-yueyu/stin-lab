@@ -1,0 +1,117 @@
+---
+import '@styles/global.css';
+
+import Footer from '@components/Footer.astro';
+import Navbar from '@components/Navbar.astro';
+import { site } from '@config/site';
+import { withBase } from '@utils/base';
+
+import { lab } from '../i18n/content';
+import { getRouteInfo, type Lang, localizePath } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  isHome?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description = ui[lang].meta.homeDescription,
+  image = site.og.image,
+  noindex = false,
+  isHome = false,
+} = Astro.props;
+
+const t = ui[lang];
+const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
+// Strip base and the other language's prefix to build hreflang URLs.
+const base = site.base;
+const { path: logicalPath } = getRouteInfo(Astro.url.pathname, base);
+// Error pages do not have a localized counterpart; send language switches home.
+const navSwitchPath = noindex ? '/' : logicalPath;
+const zhPath = withBase(localizePath('zh', logicalPath));
+const enPath = withBase(localizePath('en', logicalPath));
+const canonicalURL = new URL(Astro.url.pathname, site.url).toString();
+const zhURL = new URL(zhPath, site.url).toString();
+const enURL = new URL(enPath, site.url).toString();
+const ogImage = image ? new URL(withBase(image), site.url).toString() : undefined;
+
+const orgJsonLd = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: lab.name[lang],
+      alternateName: 'STIN Lab',
+      url: site.url,
+      email: site.author.email,
+      founder: {
+        '@type': 'Person',
+        name: site.author.name[lang],
+        sameAs: site.socials.map((social) => social.href),
+      },
+      parentOrganization: {
+        '@type': 'CollegeOrUniversity',
+        name: lang === 'zh' ? '香港大学' : 'The University of Hong Kong',
+      },
+    })
+  : null;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalURL} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="zh-CN" href={zhURL} />
+          <link rel="alternate" hreflang="en" href={enURL} />
+          <link rel="alternate" hreflang="x-default" href={zhURL} />
+        </>
+      )
+    }
+    <title>{title}</title>
+
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate icon" href={withBase('/favicon.ico')} />
+
+    {
+      site.og.enabled && (
+        <>
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonicalURL} />
+          <meta property="og:type" content="website" />
+          <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+          {ogImage && <meta property="og:image" content={ogImage} />}
+          <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          {ogImage && <meta name="twitter:image" content={ogImage} />}
+        </>
+      )
+    }
+
+    {orgJsonLd && <script type="application/ld+json" is:inline set:html={orgJsonLd} />}
+    <slot name="head" />
+  </head>
+
+  <body id="top">
+    <a class="skip-link" href="#main-content">{t.a11y.skipToContent}</a>
+    <Navbar lang={lang} switchPath={navSwitchPath} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,87 @@
+---
+import Base from '@layouts/Base.astro';
+
+import { awards } from '../data/awards';
+import type { Lang } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const records = [...awards].sort((a, b) => {
+  const yearA = a.year ? Number(a.year) : -1;
+  const yearB = b.year ? Number(b.year) : -1;
+  return yearB - yearA;
+});
+---
+
+<Base
+  lang={lang}
+  title={`${t.nav.awards} | ${t.meta.siteName}`}
+  description={t.awards.metaDescription}
+>
+  <div class="container">
+    <div class="record-browser">
+      <header class="record-head">
+        <div>
+          <h1 class="record-heading">{t.nav.awards}</h1>
+          <p class="record-description">{t.awards.description}</p>
+        </div>
+        <span class="record-count">{t.awards.count(records.length)}</span>
+      </header>
+
+      <ol class="record-list">
+        {
+          records.map((award) => (
+            <li class="record-item">
+              <span class="record-year" aria-hidden="true">
+                {award.year ?? '—'}
+              </span>
+              <div class="record-body">
+                <h2 class="record-title">{award.title[lang]}</h2>
+                <dl class="record-meta">
+                  <div class="is-wide">
+                    <dt>{t.awards.issuer}</dt>
+                    <dd>{award.issuer[lang]}</dd>
+                  </div>
+                  {award.detail && (
+                    <div class="is-wide">
+                      <dt>{t.awards.detail}</dt>
+                      <dd>{award.detail[lang]}</dd>
+                    </div>
+                  )}
+                </dl>
+                <p class="award-category">
+                  <span class="record-badge">{t.awards.categories[award.category]}</span>
+                  {award.date && <span class="award-date">{award.date}</span>}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="record-note">{t.awards.note}</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .award-category {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 16px 0 0;
+  }
+
+  .award-date {
+    color: #a0948e;
+    font-size: 11.5px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

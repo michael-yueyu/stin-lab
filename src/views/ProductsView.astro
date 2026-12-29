@@ -1,0 +1,87 @@
+---
+import EditorialRule from '@components/EditorialRule.astro';
+import { site } from '@config/site';
+import Base from '@layouts/Base.astro';
+
+import type { Lang } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<Base
+  lang={lang}
+  title={`${t.nav.products} | ${t.meta.siteName}`}
+  description={t.products.metaDescription}
+>
+  <div class="listing-shell">
+    <div class="container">
+      <header class="listing-header">
+        <h1>{t.products.heading}</h1>
+        <p>{t.products.description}</p>
+      </header>
+
+      <EditorialRule lang={lang} />
+
+      <div class="coming-soon">
+        <span class="coming-soon-mark" aria-hidden="true">STIN</span>
+        <h2>{t.products.emptyTitle}</h2>
+        <p>{t.products.emptyBody}</p>
+        <a class="btn btn--primary" href={`mailto:${site.author.email}`}>{t.products.contactCta}</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .coming-soon {
+    max-width: 750px;
+    margin: 12px auto 0;
+    padding: 70px 40px 66px;
+    border-top: 2px solid var(--wine);
+    background: var(--paper-warm);
+    text-align: center;
+  }
+
+  .coming-soon-mark {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--wine);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .coming-soon h2 {
+    margin: 0 0 16px;
+    color: var(--wine-deep);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .coming-soon p {
+    max-width: 560px;
+    margin: 0 auto 30px;
+    color: #7d706c;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 600px) {
+    .coming-soon {
+      padding: 48px 22px 46px;
+    }
+
+    .coming-soon p {
+      font-size: 14px;
+    }
+  }
+</style>
