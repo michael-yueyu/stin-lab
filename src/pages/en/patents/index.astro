@@ -1,5 +1,18 @@
 ---
-import PatentsView from '../../../views/PatentsView.astro';
+import { localizedHref } from '../../../i18n/routing';
+
+const target = `${localizedHref('en', '/publications/')}#patents`;
 ---
 
-<PatentsView lang="en" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>Patents moved to Publications &amp; Patents</title>
+  </head>
+  <body data-pagefind-ignore>
+    <p>Patent records are now part of <a href={target}>Publications &amp; Patents</a>.</p>
+  </body>
+</html>

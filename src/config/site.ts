@@ -5,7 +5,7 @@ type Localized = Record<Lang, string>;
 /**
  * 站点基础配置
  *
- * 实验室介绍、研究方向、个人经历等正文位于 `src/i18n/content.ts`；
+ * 课题组介绍、研究方向、个人经历等正文位于 `src/i18n/content.ts`；
  * 论文位于 `src/data/papers.bib`；项目、专利、获奖位于 `src/data/`。
  */
 export const site = {
@@ -15,19 +15,19 @@ export const site = {
   base: import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, ''),
 
   title: {
-    zh: '时空智能感知与导航实验室',
-    en: 'Spatiotemporal Intelligence, Sensing and Navigation Lab',
+    zh: '时空智能感知与导航课题组',
+    en: 'Spatiotemporal Intelligence, Sensing and Navigation Group',
   } satisfies Localized,
   description: {
-    zh: '时空智能感知与导航实验室（STIN Lab）依托香港大学，专注城市级非暴露空间精准可信定位。',
-    en: 'The Spatiotemporal Intelligence, Sensing and Navigation Lab at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
+    zh: '时空智能感知与导航课题组（STIN Group）依托香港大学，专注城市级非暴露空间精准可信定位。',
+    en: 'The Spatiotemporal Intelligence, Sensing and Navigation Group at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
   } satisfies Localized,
 
   /** 导航栏、页脚和编辑式分隔线使用的品牌缩写。 */
   brand: {
     mark: 'STIN',
-    shortZh: '香港大学 · 余跃课题组',
-    shortEn: 'HKU · Yue Yu Lab',
+    shortZh: '香港大学 · 城市规划及设计系',
+    shortEn: 'HKU · Department of Urban Planning and Design',
   },
 
   author: {
@@ -35,11 +35,11 @@ export const site = {
     email: 'yueyu08@hku.hk',
     office: '',
     title: {
-      zh: '助理教授',
-      en: 'Assistant Professor',
+      zh: '助理教授（研究）',
+      en: 'Research Assistant Professor',
     } satisfies Localized,
     affiliation: {
-      zh: '香港大学 城市规划与设计系',
+      zh: '香港大学 城市规划及设计系',
       en: 'Department of Urban Planning and Design, The University of Hong Kong',
     } satisfies Localized,
   },

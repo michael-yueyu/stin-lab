@@ -4,14 +4,13 @@ export const languages = ['zh', 'en'] as const;
 export type Lang = (typeof languages)[number];
 export const defaultLang: Lang = 'zh';
 
-export type NavKey = 'home' | 'publications' | 'projects' | 'products' | 'patents' | 'awards';
+export type NavKey = 'home' | 'publications' | 'projects' | 'products' | 'awards';
 
 export const navItems: Array<{ key: NavKey; href: string }> = [
   { key: 'home', href: '/' },
   { key: 'publications', href: '/publications/' },
   { key: 'projects', href: '/projects/' },
   { key: 'products', href: '/products/' },
-  { key: 'patents', href: '/patents/' },
   { key: 'awards', href: '/awards/' },
 ];
 

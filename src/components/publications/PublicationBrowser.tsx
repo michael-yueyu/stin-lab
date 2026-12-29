@@ -110,44 +110,43 @@ export function PublicationBrowser({
   const hasFilter = query.trim().length > 0 || year !== 'all';
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-  const grouped = useMemo(
-    () =>
-      directions
-        .map((direction) => {
-          const allInDirection = sorted
-            .filter((entry) => (entry.fields.direction ?? 'physics') === direction.id)
-            .map((entry, index, list) => ({ entry, number: list.length - index }));
-          const visible = allInDirection.filter(({ entry }) => {
-            if (year !== 'all' && String(getYear(entry)) !== year) return false;
-            if (words.length === 0) return true;
-            const haystack = [
-              getTitle(entry),
-              getAuthors(entry),
-              getVenue(entry),
-              String(getYear(entry)),
-              abstracts[entry.key] ?? entry.fields.abstract ?? '',
-            ]
-              .join(' ')
-              .toLowerCase();
-            return words.every((word) => haystack.includes(word));
-          });
-          const byYear = new Map<number, typeof visible>();
-          for (const item of visible) {
-            const entryYear = getYear(item.entry);
-            const list = byYear.get(entryYear) ?? [];
-            list.push(item);
-            byYear.set(entryYear, list);
-          }
-          return {
-            direction,
-            total: allInDirection.length,
-            visibleCount: visible.length,
-            byYear: [...byYear.entries()].sort((a, b) => b[0] - a[0]),
-          };
-        })
-        .filter((group) => group.visibleCount > 0),
-    [abstracts, directions, sorted, words, year],
-  );
+  const grouped = useMemo(() => {
+    let sequence = 0;
+    return directions
+      .map((direction) => {
+        const allInDirection = sorted
+          .filter((entry) => (entry.fields.direction ?? 'physics') === direction.id)
+          .map((entry) => ({ entry, number: ++sequence }));
+        const visible = allInDirection.filter(({ entry }) => {
+          if (year !== 'all' && String(getYear(entry)) !== year) return false;
+          if (words.length === 0) return true;
+          const haystack = [
+            getTitle(entry),
+            getAuthors(entry),
+            getVenue(entry),
+            String(getYear(entry)),
+            abstracts[entry.key] ?? entry.fields.abstract ?? '',
+          ]
+            .join(' ')
+            .toLowerCase();
+          return words.every((word) => haystack.includes(word));
+        });
+        const byYear = new Map<number, typeof visible>();
+        for (const item of visible) {
+          const entryYear = getYear(item.entry);
+          const list = byYear.get(entryYear) ?? [];
+          list.push(item);
+          byYear.set(entryYear, list);
+        }
+        return {
+          direction,
+          total: allInDirection.length,
+          visibleCount: visible.length,
+          byYear: [...byYear.entries()].sort((a, b) => b[0] - a[0]),
+        };
+      })
+      .filter((group) => group.visibleCount > 0);
+  }, [abstracts, directions, sorted, words, year]);
 
   const shownCount = grouped.reduce((sum, group) => sum + group.visibleCount, 0);
 

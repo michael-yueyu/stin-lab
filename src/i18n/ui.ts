@@ -2,10 +2,9 @@ export const ui = {
   zh: {
     nav: {
       home: '首页',
-      publications: '论文',
+      publications: '论文&专利',
       projects: '项目',
       products: '产品',
-      patents: '专利',
       awards: '获奖',
     },
     a11y: {
@@ -14,17 +13,17 @@ export const ui = {
       mobileNavigation: '移动端导航',
       openMenu: '打开导航菜单',
       closeMenu: '关闭导航菜单',
-      brandHome: '时空智能感知与导航实验室首页',
+      brandHome: '时空智能感知与导航课题组首页',
       languageSwitch: '切换语言',
       chinese: '中文',
       english: 'English',
       backToTop: '回到顶部',
     },
     meta: {
-      siteName: '时空智能感知与导航实验室',
-      homeTitle: '时空智能感知与导航实验室 | 香港大学',
+      siteName: '时空智能感知与导航课题组',
+      homeTitle: '时空智能感知与导航课题组 | 香港大学',
       homeDescription:
-        '时空智能感知与导航实验室（STIN Lab）依托香港大学，专注城市级非暴露空间精准可信定位。',
+        '时空智能感知与导航课题组（STIN Group）依托香港大学，专注城市级非暴露空间精准可信定位。',
       notFoundTitle: '页面未找到',
       notFoundBody: '你访问的页面不存在，或已被移动。',
       backHome: '返回首页',
@@ -32,9 +31,9 @@ export const ui = {
     home: {
       heroKicker: 'WELCOME TO',
       scrollLabel: '关于我们',
-      aboutHeading: '关于实验室',
+      aboutHeading: '关于课题组',
       piHeading: '课题组负责人',
-      piRole: '助理教授',
+      piRole: '助理教授（研究）',
       piTimelineHeading: '教育与工作经历',
       piInterestsHeading: '研究兴趣',
       piContactHeading: '联系方式',
@@ -43,7 +42,7 @@ export const ui = {
       newsHeading: '最新动态',
     },
     publications: {
-      metaDescription: '时空智能感知与导航实验室论文列表，按三大研究方向与年份归类。',
+      metaDescription: '时空智能感知与导航课题组的论文与专利成果。论文按三大研究方向与年份归类。',
       searchPlaceholder: '搜索论文…',
       searchAria: '搜索论文',
       yearFilterAria: '按年份筛选',
@@ -58,17 +57,21 @@ export const ui = {
       copyBibtex: '复制 BibTeX',
       count: (total: number, shown: number) =>
         shown === total ? `共 ${total} 篇论文` : `共 ${total} 篇论文，当前显示 ${shown} 篇`,
-      backToList: '← 论文列表',
-      backToPublications: '← 返回论文列表',
+      backToList: '← 论文&专利',
+      backToPublications: '← 返回论文&专利',
       abstractHeading: '摘要',
       citationHeading: '引用',
       directionLabel: '研究方向',
       papersCount: (count: number) => `${count} 篇论文`,
     },
     projects: {
-      metaDescription: '时空智能感知与导航实验室科研项目，按三大研究方向归类。',
+      metaDescription: '时空智能感知与导航课题组科研项目，按三大研究方向归类。',
       heading: '项目',
-      description: '围绕三大研究方向，课题组承担和参与多项香港研资局、香港运输署、华为等科研项目。',
+      description:
+        '围绕三大研究方向，课题组承担和参与多项香港研资局、香港运输署、华为等科研项目，并与多家机构开展合作。',
+      partnersHeading: '合作与资助机构',
+      partnersIntro: '课题组与以下机构开展合作研究，并获得其项目资助。',
+      partnersNote: '机构标识仅用于识别合作关系，所有商标归各机构所有。',
       grantNo: '项目编号',
       period: '周期',
       amount: '经费',
@@ -81,7 +84,7 @@ export const ui = {
       count: (total: number, active: number) => `共 ${total} 个项目 · 在研 ${active} 项`,
     },
     products: {
-      metaDescription: '时空智能感知与导航实验室的研究平台、工具与软件成果。',
+      metaDescription: '时空智能感知与导航课题组的研究平台、工具与软件成果。',
       heading: '产品',
       description: '研究平台、工具与软件成果。',
       emptyTitle: '产品与平台正在整理中',
@@ -89,7 +92,7 @@ export const ui = {
       contactCta: '联系课题组',
     },
     patents: {
-      metaDescription: '时空智能感知与导航实验室在室内定位、多源融合与导航方向的专利成果。',
+      metaDescription: '时空智能感知与导航课题组在室内定位、多源融合与导航方向的专利成果。',
       heading: '专利',
       description: '围绕室内定位、多源融合与导航，课题组持续开展知识产权布局。',
       patentNo: '专利号',
@@ -105,7 +108,7 @@ export const ui = {
       count: (count: number) => `已核实 ${count} 项`,
     },
     awards: {
-      metaDescription: '时空智能感知与导航实验室的学术获奖与荣誉。',
+      metaDescription: '时空智能感知与导航课题组的学术获奖与荣誉。',
       heading: '获奖',
       description: '课题组在室内定位、无缝导航与空间智能领域获得的认可。',
       issuer: '授予机构',
@@ -119,7 +122,7 @@ export const ui = {
       count: (count: number) => `已整理 ${count} 项`,
     },
     footer: {
-      publications: '论文',
+      publications: '论文&专利',
       news: '动态',
       contact: '联系',
       more: '更多',
@@ -131,10 +134,9 @@ export const ui = {
   en: {
     nav: {
       home: 'Home',
-      publications: 'Publications',
+      publications: 'Publications & Patents',
       projects: 'Projects',
       products: 'Products',
-      patents: 'Patents',
       awards: 'Awards',
     },
     a11y: {
@@ -143,17 +145,17 @@ export const ui = {
       mobileNavigation: 'Mobile navigation',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
-      brandHome: 'STIN Lab home',
+      brandHome: 'STIN Group home',
       languageSwitch: 'Switch language',
       chinese: '中文',
       english: 'English',
       backToTop: 'Back to top',
     },
     meta: {
-      siteName: 'STIN Lab, HKU',
-      homeTitle: 'STIN Lab | The University of Hong Kong',
+      siteName: 'STIN Group, HKU',
+      homeTitle: 'STIN Group | The University of Hong Kong',
       homeDescription:
-        'The Spatiotemporal Intelligence, Sensing and Navigation Lab at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
+        'The Spatiotemporal Intelligence, Sensing and Navigation Group at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
       notFoundTitle: 'Page not found',
       notFoundBody: 'The page you are looking for does not exist or has been moved.',
       backHome: 'Back to home',
@@ -161,9 +163,9 @@ export const ui = {
     home: {
       heroKicker: 'WELCOME TO',
       scrollLabel: 'About Us',
-      aboutHeading: 'About the Lab',
+      aboutHeading: 'About the Group',
       piHeading: 'Principal Investigator',
-      piRole: 'Assistant Professor',
+      piRole: 'Research Assistant Professor',
       piTimelineHeading: 'Education & Appointments',
       piInterestsHeading: 'Research Interests',
       piContactHeading: 'Contact',
@@ -173,7 +175,7 @@ export const ui = {
     },
     publications: {
       metaDescription:
-        'Publications from STIN Lab, organized by the lab’s three research directions and by year.',
+        'Publications and patents from STIN Group. Publications are organized by the group’s three research directions and by year.',
       searchPlaceholder: 'Search publications…',
       searchAria: 'Search publications',
       yearFilterAria: 'Filter by year',
@@ -188,8 +190,8 @@ export const ui = {
       copyBibtex: 'Copy BibTeX',
       count: (total: number, shown: number) =>
         shown === total ? `${total} publications` : `Showing ${shown} of ${total} publications`,
-      backToList: '← Publications',
-      backToPublications: '← Back to publications',
+      backToList: '← Publications & Patents',
+      backToPublications: '← Back to publications & patents',
       abstractHeading: 'Abstract',
       citationHeading: 'Citation',
       directionLabel: 'Research Direction',
@@ -197,10 +199,15 @@ export const ui = {
     },
     projects: {
       metaDescription:
-        'Research projects from STIN Lab, organized by the lab’s three research directions.',
+        'Research projects from STIN Group, organized by the group’s three research directions.',
       heading: 'Projects',
       description:
-        'Across its three research directions, the lab leads and contributes to projects funded by the Hong Kong RGC, the Transport Department, Huawei, and other partners.',
+        'Across its three research directions, the group leads and contributes to projects funded by the Hong Kong RGC, the Transport Department, Huawei, and other partners.',
+      partnersHeading: 'Partners & Funders',
+      partnersIntro:
+        'The group collaborates with and receives project support from the following organizations.',
+      partnersNote:
+        'Logos are shown for identification only; all trademarks belong to their respective owners.',
       grantNo: 'Grant No.',
       period: 'Period',
       amount: 'Funding',
@@ -213,20 +220,20 @@ export const ui = {
       count: (total: number, active: number) => `${total} projects · ${active} active`,
     },
     products: {
-      metaDescription: 'Research platforms, tools, and software from STIN Lab.',
+      metaDescription: 'Research platforms, tools, and software from STIN Group.',
       heading: 'Products',
-      description: 'Research platforms, tools, and software from the lab.',
+      description: 'Research platforms, tools, and software from the group.',
       emptyTitle: 'Products and platforms are on the way',
       emptyBody:
-        'Research platforms, tools, and software from the lab will be published here. Please get in touch to discuss collaboration or translation.',
-      contactCta: 'Contact the Lab',
+        'Research platforms, tools, and software from the group will be published here. Please get in touch to discuss collaboration or translation.',
+      contactCta: 'Contact the Group',
     },
     patents: {
       metaDescription:
-        'Patents from STIN Lab in indoor positioning, multi-source fusion, and navigation.',
+        'Patents from STIN Group in indoor positioning, multi-source fusion, and navigation.',
       heading: 'Patents',
       description:
-        'The lab develops intellectual property in indoor positioning, multi-source fusion, and navigation.',
+        'The group develops intellectual property in indoor positioning, multi-source fusion, and navigation.',
       patentNo: 'Patent No.',
       inventors: 'Inventors',
       assignee: 'Assignee',
@@ -240,10 +247,10 @@ export const ui = {
       count: (count: number) => `${count} verified records`,
     },
     awards: {
-      metaDescription: 'Academic awards and honors of STIN Lab.',
+      metaDescription: 'Academic awards and honors of STIN Group.',
       heading: 'Awards',
       description:
-        'Recognition for the lab’s work in indoor positioning, seamless navigation, and spatial intelligence.',
+        'Recognition for the group’s work in indoor positioning, seamless navigation, and spatial intelligence.',
       issuer: 'Awarded by',
       detail: 'Details',
       categories: {
@@ -255,7 +262,7 @@ export const ui = {
       count: (count: number) => `${count} entries`,
     },
     footer: {
-      publications: 'Publications',
+      publications: 'Publications & Patents',
       news: 'News',
       contact: 'Contact',
       more: 'More',

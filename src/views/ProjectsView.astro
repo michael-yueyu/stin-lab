@@ -1,5 +1,6 @@
 ---
 import EditorialRule from '@components/EditorialRule.astro';
+import PartnerLogos from '@components/PartnerLogos.astro';
 import Base from '@layouts/Base.astro';
 
 import { projects } from '../data/projects';
@@ -45,6 +46,8 @@ const groups = directions
       </header>
 
       <EditorialRule lang={lang} />
+
+      <PartnerLogos lang={lang} />
 
       <div class="project-groups">
         {

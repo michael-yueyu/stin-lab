@@ -1,5 +1,18 @@
 ---
-import PatentsView from '../../views/PatentsView.astro';
+import { localizedHref } from '../../i18n/routing';
+
+const target = `${localizedHref('zh', '/publications/')}#patents`;
 ---
 
-<PatentsView lang="zh" />
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>专利已合并至论文&amp;专利</title>
+  </head>
+  <body data-pagefind-ignore>
+    <p>专利内容已合并至 <a href={target}>论文&amp;专利</a>。</p>
+  </body>
+</html>

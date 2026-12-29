@@ -1,4 +1,5 @@
 ---
+import PatentsSection from '@components/PatentsSection.astro';
 import { PublicationBrowser } from '@components/publications/PublicationBrowser';
 import { site } from '@config/site';
 import Base from '@layouts/Base.astro';
@@ -42,5 +43,6 @@ const directionOptions = directions.map((direction) => ({
       lang={lang}
       selfName="Yue Yu"
     />
+    <PatentsSection lang={lang} />
   </div>
 </Base>

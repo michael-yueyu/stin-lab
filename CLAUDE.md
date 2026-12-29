@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This repository is the bilingual website of the Spatiotemporal Intelligence, Sensing and Navigation Lab (STIN Lab) at The University of Hong Kong. It is no longer the upstream as-folio template repository.
+This repository is the bilingual website of the Spatiotemporal Intelligence, Sensing and Navigation Group (STIN Group) at The University of Hong Kong. It is no longer the upstream as-folio template repository.
 
 Read [`AGENTS.md`](AGENTS.md) for the current architecture, data model, editing rules, and commands. In short:
 

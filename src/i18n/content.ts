@@ -5,12 +5,12 @@ export type DirectionId = 'ai' | 'physics' | 'trust';
 
 export const lab = {
   name: {
-    zh: '时空智能感知与导航实验室',
-    en: 'Spatiotemporal Intelligence, Sensing and Navigation Lab',
+    zh: '时空智能感知与导航课题组',
+    en: 'Spatiotemporal Intelligence, Sensing and Navigation Group',
   },
   shortName: {
-    zh: '时空智能感知与导航实验室',
-    en: 'STIN Lab',
+    zh: '时空智能感知与导航课题组',
+    en: 'STIN Group',
   },
   heroSubtitle: {
     zh: '专注城市级非暴露空间精准可信定位',
@@ -18,8 +18,8 @@ export const lab = {
   },
   about: [
     {
-      zh: '时空智能感知与导航实验室（STIN Lab）依托香港大学，专注城市级非暴露空间的精准可信定位。实验室围绕三大研究方向，融合人工智能、物理建模、多源感知与空间数据分析，构建从信号解译、协同定位到可信决策的完整研究链条。',
-      en: 'Based at The University of Hong Kong, the Spatiotemporal Intelligence, Sensing and Navigation Lab (STIN Lab) focuses on precise and trustworthy positioning in urban non-exposed spaces. Across three research directions, the lab integrates artificial intelligence, physical modelling, multi-source sensing, and spatial data analytics to build a research pipeline from signal interpretation and collaborative localization to trustworthy decision-making.',
+      zh: '时空智能感知与导航课题组（STIN Group）依托香港大学，专注城市级非暴露空间的精准可信定位。课题组围绕三大研究方向，融合人工智能、物理建模、多源感知与空间数据分析，构建从信号解译、协同定位到可信决策的完整研究链条。',
+      en: 'Based at The University of Hong Kong, the Spatiotemporal Intelligence, Sensing and Navigation Group (STIN Group) focuses on precise and trustworthy positioning in urban non-exposed spaces. Across three research directions, the group integrates artificial intelligence, physical modelling, multi-source sensing, and spatial data analytics to build a research pipeline from signal interpretation and collaborative localization to trustworthy decision-making.',
     },
   ],
 } as const;
@@ -42,7 +42,7 @@ export const directions: ResearchDirection[] = [
       en: 'AI-Driven Intelligent Interpretation and Localization from Crowdsourced Signals',
     },
     description: {
-      zh: '面向众源众包信号，利用人工智能方法完成信号特征解译、指纹建库与精准定位。',
+      zh: '面向众源众包信号，利用人工智能方法完成信号特征解译、导航库构建与精准定位。',
       en: 'Turning crowdsourced and crowdsensing signals into interpretable features, navigation databases, and accurate location estimates with AI.',
     },
     image: '/assets/img/direction-ai.webp',
@@ -89,19 +89,23 @@ export const directions: ResearchDirection[] = [
 
 export const principalInvestigator = {
   name: { zh: '余跃', en: 'Yue Yu' },
-  role: { zh: '助理教授', en: 'Assistant Professor' },
+  role: { zh: '助理教授（研究）', en: 'Research Assistant Professor' },
   affiliation: {
-    zh: '香港大学 城市规划与设计系',
+    zh: '香港大学 城市规划及设计系',
     en: 'Department of Urban Planning and Design, The University of Hong Kong',
   },
   bio: [
     {
-      zh: '余跃，香港大学城市规划与设计系助理教授，分别于武汉大学和香港理工大学获得博士学位。研究方向涵盖城市智能导航、无缝定位与导航、移动测量和地理空间数据分析，致力于推动城市级非暴露空间中的精准可信定位。',
-      en: 'Yue Yu is an Assistant Professor in the Department of Urban Planning and Design at The University of Hong Kong. He received his Ph.D. degrees from Wuhan University and The Hong Kong Polytechnic University. His research spans urban intelligent navigation, seamless positioning and navigation, mobile mapping, and geospatial data analytics, with a focus on precise and trustworthy positioning in urban non-exposed spaces.',
+      zh: '余跃，男，武汉大学、香港理工大学双学位博士，现任香港大学城市规划及设计系助理教授（研究），硕/博士生导师，从事多模态泛在北斗智能融合定位及可信度评估前沿领域研究，先后在剑桥大学、伦敦大学学院担任访问研究员。',
+      en: 'Yue Yu (male) holds dual Ph.D. degrees from Wuhan University and The Hong Kong Polytechnic University. He is currently a Research Assistant Professor in the Department of Urban Planning and Design at The University of Hong Kong and supervises master’s and doctoral students. His research focuses on multimodal ubiquitous BeiDou intelligent fusion positioning and trustworthiness assessment. He has served as a visiting researcher at the University of Cambridge and University College London.',
     },
     {
-      zh: '他在室内定位、众源信号智能解译与多源融合导航等方向发表论文 90 余篇，其中 2 篇入选 ESI 高被引论文；曾作为团队成员获 2018 年和 2020 年 IPIN 国际室内定位竞赛冠军，并获武汉大学 2021 年优秀博士学位论文提名。',
-      en: 'He has published more than 90 papers on indoor positioning, crowdsourced signal intelligence, and multi-source navigation, including two ESI Highly Cited Papers. He was a member of the winning teams at the IPIN International Indoor Positioning Competition in 2018 and 2020, and was nominated for the Excellent Ph.D. Dissertation Award at Wuhan University in 2021.',
+      zh: '主持/参与国家级、省部级科研项目10余项，发表国内外高水平学术论文百余篇，其中 2 篇入选 ESI 高被引论文；申请发明专利、软件著作权20余项。受聘《测绘学报》青年编委、JAG等若干领域内一区及Top期刊客座编辑和IEEE TMC等40余个顶级SCI期刊及会议审稿人。',
+      en: 'He has led or participated in more than 10 national and provincial/ministerial research projects and has published more than 100 high-quality academic papers in China and abroad, including two ESI Highly Cited Papers. He has applied for more than 20 invention patents and software copyrights. He serves as a Young Editorial Board Member of Acta Geodaetica et Cartographica Sinica, a guest editor for several Q1 and top journals in the field such as JAG, and a reviewer for more than 40 leading SCI journals and conferences, including IEEE TMC.',
+    },
+    {
+      zh: '带领团队多次获得国际导航定位比赛冠军，含2018/2020年IPIN室内定位比赛冠军，2024年IPIN人-车混合定位赛道 winner等。研究成果被包括美国麻省理工学院、牛津大学、芬兰大地所等国际顶尖机构引用和推荐。',
+      en: 'He has led his team to multiple championship titles in international navigation and positioning competitions, including the IPIN indoor positioning competitions in 2018 and 2020 and the 2024 IPIN Human–Vehicle Hybrid Positioning Track. His research has been cited and recommended by leading international institutions, including the Massachusetts Institute of Technology, the University of Oxford, and the Finnish Geodetic Institute.',
     },
   ],
   interests: [
@@ -114,51 +118,58 @@ export const principalInvestigator = {
     {
       period: { zh: '2026.12 — 至今', en: 'Dec 2026 — Present' },
       organisation: {
-        zh: '香港大学 城市规划与设计系',
+        zh: '香港大学 城市规划及设计系',
         en: 'Department of Urban Planning and Design, The University of Hong Kong',
       },
-      role: { zh: '助理教授', en: 'Assistant Professor' },
+      role: { zh: '助理教授（研究）', en: 'Research Assistant Professor' },
     },
     {
       period: { zh: '2023.04 — 2026.11', en: 'Apr 2023 — Nov 2026' },
-      organisation: { zh: '香港理工大学', en: 'The Hong Kong Polytechnic University' },
-      role: { zh: '助理教授（研究）', en: 'Assistant Professor (Research)' },
+      organisation: {
+        zh: '香港理工大学 土地测量与地理空间科学系',
+        en: 'Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University',
+      },
+      role: { zh: '助理教授（研究）', en: 'Research Assistant Professor' },
     },
     {
-      period: { zh: '2026.03 — 2026.09', en: 'Mar 2026 — Sep 2026' },
-      organisation: { zh: '伦敦大学学院', en: 'University College London' },
-      role: { zh: '访问研究员（兼职）', en: 'Visiting Research Fellow (Part-time)' },
+      period: { zh: '2026.03 — 至今', en: 'Mar 2026 — Present' },
+      organisation: {
+        zh: '剑桥大学、伦敦大学学院',
+        en: 'University of Cambridge; University College London',
+      },
+      role: { zh: '访问研究员（兼职）', en: 'Visiting Researcher (Part-time)' },
     },
     {
-      period: { zh: '2022.03 — 2023.03', en: 'Mar 2022 — Mar 2023' },
-      organisation: { zh: '香港理工大学', en: 'The Hong Kong Polytechnic University' },
-      role: { zh: '博士后研究员', en: 'Postdoctoral Fellow' },
-    },
-    {
-      period: { zh: '2018.09 — 2023.01', en: 'Sep 2018 — Jan 2023' },
-      organisation: { zh: '香港理工大学', en: 'The Hong Kong Polytechnic University' },
+      period: { zh: '2020.09 — 2023.03', en: 'Sep 2020 — Mar 2023' },
+      organisation: {
+        zh: '香港理工大学 土地测量与地理空间科学系',
+        en: 'Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University',
+      },
       role: {
-        zh: '哲学博士 · 土地测量及地理资讯学系',
-        en: 'Ph.D. · Land Surveying and Geo-Informatics',
+        zh: '哲学博士，博士后研究员',
+        en: 'Ph.D. and Postdoctoral Fellow',
       },
     },
     {
       period: { zh: '2018.09 — 2021.12', en: 'Sep 2018 — Dec 2021' },
-      organisation: { zh: '武汉大学', en: 'Wuhan University' },
+      organisation: {
+        zh: '武汉大学 测绘遥感信息工程全国重点实验室',
+        en: 'Wuhan University, State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing',
+      },
       role: {
-        zh: '工学博士 · 测绘遥感信息工程全国重点实验室',
-        en: 'Ph.D. in Engineering · State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing',
+        zh: '工学博士',
+        en: 'Ph.D. in Engineering',
       },
     },
     {
-      period: { zh: '2015.09 — 2018.06', en: 'Sep 2015 — Jun 2018' },
+      period: { zh: '2011.09 — 2018.06', en: 'Sep 2011 — Jun 2018' },
       organisation: {
-        zh: '重庆邮电大学',
-        en: 'Chongqing University of Posts and Telecommunications',
+        zh: '重庆邮电大学 电子科学与工程学院',
+        en: 'Chongqing University of Posts and Telecommunications, School of Electronic Science and Engineering',
       },
       role: {
-        zh: '学士 / 硕士 · 电子科学与工程学院',
-        en: 'B.Eng. & M.Eng. · School of Electronic Science and Engineering',
+        zh: '学士 / 硕士',
+        en: 'B.Eng. & M.Eng.',
       },
     },
   ],

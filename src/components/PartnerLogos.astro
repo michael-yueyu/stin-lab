@@ -1,0 +1,190 @@
+---
+import { withBase } from '@utils/base';
+
+import { partners } from '../data/partners';
+import type { Lang } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="partners" aria-labelledby="partners-heading">
+  <header class="partners-head">
+    <h2 id="partners-heading">{t.projects.partnersHeading}</h2>
+    <p>{t.projects.partnersIntro}</p>
+  </header>
+
+  <ul class="partner-list">
+    {
+      partners.map((partner) => (
+        <li>
+          <a
+            class="partner-card"
+            href={partner.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={partner.name[lang]}
+          >
+            <span class="partner-logo">
+              <img
+                src={withBase(partner.logo)}
+                alt={partner.logoAlt[lang]}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="partner-name">{partner.name[lang]}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="partners-note">{t.projects.partnersNote}</p>
+</section>
+
+<style>
+  .partners {
+    margin: 0 0 76px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .partners-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 24px;
+    margin-bottom: 24px;
+  }
+
+  .partners-head h2 {
+    margin: 0;
+    color: var(--wine-deep);
+    font-size: clamp(1.4rem, 2.1vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .partners-head p {
+    flex: 1 1 320px;
+    margin: 0;
+    color: #8d817c;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .partner-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .partner-list li {
+    flex: 0 1 calc(25% - 14px);
+    min-width: 168px;
+    max-width: 245px;
+  }
+
+  .partner-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 118px;
+    padding: 17px 14px 12px;
+    border: 1px solid #eadfd6;
+    border-radius: 2px;
+    background: #fff;
+    text-decoration: none;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .partner-card:hover {
+    border-color: rgba(160, 36, 55, 0.35);
+    box-shadow: 0 14px 26px -22px rgba(94, 0, 0, 0.5);
+  }
+
+  .partner-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+  }
+
+  .partner-logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 172px;
+    max-height: 48px;
+    object-fit: contain;
+  }
+
+  .partner-name {
+    margin-top: 10px;
+    color: #75655f;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+
+  .partners-note {
+    margin: 16px 0 0;
+    color: #a39791;
+    font-size: 10.5px;
+    line-height: 1.65;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .partners {
+      margin-bottom: 56px;
+    }
+
+    .partner-list li {
+      flex-basis: calc(50% - 10px);
+      min-width: 0;
+    }
+
+    .partner-list {
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .partner-card {
+      min-height: 108px;
+      padding: 13px 9px 10px;
+    }
+
+    .partner-logo {
+      height: 46px;
+    }
+
+    .partner-logo img {
+      max-width: 140px;
+      max-height: 42px;
+    }
+
+    .partner-name {
+      margin-top: 8px;
+      font-size: 10px;
+    }
+  }
+</style>

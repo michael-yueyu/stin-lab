@@ -44,8 +44,6 @@ export async function GET(_ctx: APIContext): Promise<Response> {
     ['/en/projects/', '0.8', 'monthly'],
     ['/products/', '0.5', 'monthly'],
     ['/en/products/', '0.5', 'monthly'],
-    ['/patents/', '0.7', 'monthly'],
-    ['/en/patents/', '0.7', 'monthly'],
     ['/awards/', '0.7', 'monthly'],
     ['/en/awards/', '0.7', 'monthly'],
   ] as const;

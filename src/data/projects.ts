@@ -65,7 +65,7 @@ export const projects: Project[] = [
     grantId: 'P0054568',
     period: '2025.03 — 2027.03',
     amount: { zh: '163 万港币', en: 'HK$1,630,000' },
-    status: 'active',
+    status: 'completed',
     role: 'pi',
   },
   {

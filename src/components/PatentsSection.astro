@@ -1,0 +1,101 @@
+---
+import { patents } from '../data/patents';
+import type { Lang } from '../i18n/routing';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const effectiveDate = (patent: (typeof patents)[number]) =>
+  patent.grantDate ?? patent.applicationDate ?? '';
+const records = [...patents].sort((a, b) => effectiveDate(b).localeCompare(effectiveDate(a)));
+---
+
+<section class="record-browser patents-section" id="patents" aria-labelledby="patents-heading">
+  <header class="record-head">
+    <div>
+      <h2 class="record-heading" id="patents-heading">{t.patents.heading}</h2>
+      <p class="record-description">{t.patents.description}</p>
+    </div>
+    <span class="record-count">{t.patents.count(records.length)}</span>
+  </header>
+
+  <ol class="record-list">
+    {
+      records.map((patent) => (
+        <li class="record-item">
+          <span class="record-year" aria-hidden="true">
+            {effectiveDate(patent).slice(0, 4)}
+          </span>
+          <div class="record-body">
+            <h3 class="record-title">{patent.title[lang]}</h3>
+            {patent.subtitle && <p class="record-subtitle">{patent.subtitle[lang]}</p>}
+            <dl class="record-meta">
+              <div>
+                <dt>{t.patents.patentNo}</dt>
+                <dd>
+                  {patent.patentNumber} / {patent.publicationNumber}
+                </dd>
+              </div>
+              <div>
+                <dt>{t.patents.status}</dt>
+                <dd>
+                  <span class="record-badge">
+                    {patent.status === 'granted' ? t.patents.granted : t.patents.pending}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>{t.patents.inventors}</dt>
+                <dd>{patent.inventors[lang]}</dd>
+              </div>
+              <div>
+                <dt>{patent.grantDate ? t.patents.date : t.patents.applicationDate}</dt>
+                <dd>{patent.grantDate ?? patent.applicationDate}</dd>
+              </div>
+              <div class="is-wide">
+                <dt>{t.patents.assignee}</dt>
+                <dd>{patent.assignee[lang]}</dd>
+              </div>
+            </dl>
+            {patent.url && (
+              <a class="record-link" href={patent.url} target="_blank" rel="noopener noreferrer">
+                {t.patents.source}
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="record-note">{t.patents.note}</p>
+</section>
+
+<style>
+  .patents-section {
+    padding-top: 0;
+    scroll-margin-top: calc(var(--header-height) + 26px);
+  }
+
+  .patents-section .record-heading {
+    font-size: clamp(1.9rem, 3.2vw, 2.3rem);
+  }
+</style>
