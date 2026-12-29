@@ -68,7 +68,7 @@ export const ui = {
       metaDescription: '时空智能感知与导航课题组科研项目，按三大研究方向归类。',
       heading: '项目',
       description:
-        '围绕三大研究方向，课题组承担和参与多项香港研资局、香港运输署、华为等科研项目，并与多家机构开展合作。',
+        '围绕三大研究方向，课题组承担和参与多项国家自然科学基金、香港研资局、香港运输署、华为、国家电网等科研项目，并与多家机构开展合作。',
       partnersHeading: '合作与资助机构',
       partnersIntro: '课题组与以下机构开展合作研究，并获得其项目资助。',
       partnersNote: '机构标识仅用于识别合作关系，所有商标归各机构所有。',
@@ -105,12 +105,11 @@ export const ui = {
       pending: '审查中',
       source: '查看专利',
       note: '更多专利申请与软件著作权正在整理更新。',
-      count: (count: number) => `已核实 ${count} 项`,
     },
     awards: {
       metaDescription: '时空智能感知与导航课题组的学术获奖与荣誉。',
       heading: '获奖',
-      description: '课题组在室内定位、无缝导航与空间智能领域获得的认可。',
+      description: '课题组在室内定位、空间信息智能与创新创业领域获得的认可。',
       issuer: '授予机构',
       detail: '说明',
       categories: {
@@ -118,7 +117,7 @@ export const ui = {
         honor: '学术荣誉',
         scholarship: '奖学金',
       },
-      note: '更多学术荣誉与获奖信息正在整理更新。',
+      note: '以上为课题组整理的代表性获奖与荣誉。',
       count: (count: number) => `已整理 ${count} 项`,
     },
     footer: {
@@ -202,7 +201,7 @@ export const ui = {
         'Research projects from STIN Group, organized by the group’s three research directions.',
       heading: 'Projects',
       description:
-        'Across its three research directions, the group leads and contributes to projects funded by the Hong Kong RGC, the Transport Department, Huawei, and other partners.',
+        'Across its three research directions, the group leads and contributes to projects supported by NSFC, the Hong Kong RGC, the Transport Department, Huawei, State Grid, and other partners.',
       partnersHeading: 'Partners & Funders',
       partnersIntro:
         'The group collaborates with and receives project support from the following organizations.',
@@ -244,7 +243,6 @@ export const ui = {
       pending: 'Pending',
       source: 'View patent',
       note: 'Additional patent applications and software copyrights are being compiled.',
-      count: (count: number) => `${count} verified records`,
     },
     awards: {
       metaDescription: 'Academic awards and honors of STIN Group.',
@@ -258,7 +256,7 @@ export const ui = {
         honor: 'Honor',
         scholarship: 'Scholarship',
       },
-      note: 'More honors and awards are being compiled.',
+      note: 'A selection of awards and honors received by the group.',
       count: (count: number) => `${count} entries`,
     },
     footer: {

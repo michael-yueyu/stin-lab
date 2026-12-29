@@ -69,6 +69,40 @@ export const projects: Project[] = [
     role: 'pi',
   },
   {
+    id: 'nsfc-heterogeneous-crowdsourced-signal-localization',
+    direction: 'ai',
+    title: {
+      zh: '非暴露空间众源异构信号智能解译定位方法研究',
+      en: 'Research on Intelligent Interpretation and Localization Methods for Heterogeneous Crowdsourced Signals in Non-Exposed Spaces',
+    },
+    funder: {
+      zh: '国家自然科学基金',
+      en: 'National Natural Science Foundation of China',
+    },
+    grantId: '42604065',
+    period: '2027.01 — 2029.12',
+    amount: { zh: '30.00 万元人民币', en: 'RMB 300,000' },
+    status: 'active',
+    role: 'pi',
+  },
+  {
+    id: 'sgcc-beidou-air-ground-inspection-robot',
+    direction: 'physics',
+    title: {
+      zh: '基于泛在北斗技术的地空两栖电力巡检机器人设计研究',
+      en: 'Design and Research of Air–Ground Amphibious Power Inspection Robots Based on Ubiquitous BeiDou Technology',
+    },
+    funder: {
+      zh: '国家电网有限公司',
+      en: 'State Grid Corporation of China',
+    },
+    grantId: '2026121801X',
+    period: '2026.03 — 2027.03',
+    amount: { zh: '40 万元人民币', en: 'RMB 400,000' },
+    status: 'active',
+    role: 'pi',
+  },
+  {
     id: 'polyu-rap-hybrid-wireless-acoustic',
     direction: 'physics',
     title: {

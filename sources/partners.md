@@ -11,5 +11,6 @@
 | 香港创新科技署（ITC）             | `itc.svg`                  | [Wikimedia Commons: Innovation and Technology Commission.svg](https://commons.wikimedia.org/wiki/File:Innovation_and_Technology_Commission.svg)（简单图形 / 文字标识，公有领域；商标权归机构所有） |
 | 国家自然科学基金委员会（NSFC）    | `nsfc.png`                 | [NSFC 官方网站](https://www.nsfc.gov.cn/) 页眉标识 `logo-hb.png`                                                                                                                                   |
 | 香港理工大学 / PolyU              | `polyu.png`                | [PolyU 官方网站](https://www.polyu.edu.hk/en/) 页眉标识 `main-logo-3x.png`                                                                                                                         |
+| 国家电网 / State Grid             | `state-grid.jpg`           | [国网四川省电力公司官网页面](http://www.sc.sgcc.com.cn/html/main/col75/2012-05/29/20120529094637633733959_1.html) 所用的“国家电网 / STATE GRID”标识                                                |
 
 如果课题组提供单独的 RGC 标识或更新版机构标识，可直接替换同名文件，无需修改页面代码。添加或删除机构时请同步编辑 `src/data/partners.ts`。

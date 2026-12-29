@@ -71,4 +71,11 @@ export const partners: Partner[] = [
     logoAlt: { zh: '香港理工大学标识', en: 'The Hong Kong Polytechnic University logo' },
     href: 'https://www.polyu.edu.hk/en/',
   },
+  {
+    id: 'state-grid',
+    name: { zh: '国家电网', en: 'State Grid Corporation of China' },
+    logo: '/assets/img/partners/state-grid.jpg',
+    logoAlt: { zh: '国家电网标识', en: 'State Grid Corporation of China logo' },
+    href: 'https://www.sgcc.com.cn/',
+  },
 ];

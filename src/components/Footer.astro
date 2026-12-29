@@ -15,9 +15,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const year = new Date().getFullYear();
-const papers = parseBibtex(bibRaw)
-  .sort((a, b) => getYear(b) - getYear(a))
-  .slice(0, 3);
+const featuredPaperKey = 'lin2026-uao-unlocking-pedestrian';
+const papers = parseBibtex(bibRaw).filter((entry) => entry.key === featuredPaperKey);
 const updates = [...announcements]
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   .slice(0, 3);

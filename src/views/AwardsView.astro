@@ -12,9 +12,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const records = [...awards].sort((a, b) => {
-  const yearA = a.year ? Number(a.year) : -1;
-  const yearB = b.year ? Number(b.year) : -1;
-  return yearB - yearA;
+  const keyA = a.date ?? a.year ?? '';
+  const keyB = b.date ?? b.year ?? '';
+  return keyB.localeCompare(keyA);
 });
 ---
 

@@ -20,7 +20,6 @@ const records = [...patents].sort((a, b) => effectiveDate(b).localeCompare(effec
       <h2 class="record-heading" id="patents-heading">{t.patents.heading}</h2>
       <p class="record-description">{t.patents.description}</p>
     </div>
-    <span class="record-count">{t.patents.count(records.length)}</span>
   </header>
 
   <ol class="record-list">
