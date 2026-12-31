@@ -13,17 +13,17 @@ export const ui = {
       mobileNavigation: '移动端导航',
       openMenu: '打开导航菜单',
       closeMenu: '关闭导航菜单',
-      brandHome: '时空智能感知与导航课题组首页',
+      brandHome: '智能空间感知与导航首页',
       languageSwitch: '切换语言',
       chinese: '中文',
       english: 'English',
       backToTop: '回到顶部',
     },
     meta: {
-      siteName: '时空智能感知与导航课题组',
-      homeTitle: '时空智能感知与导航课题组 | 香港大学',
+      siteName: '智能空间感知与导航',
+      homeTitle: '智能空间感知与导航 | 香港大学',
       homeDescription:
-        '时空智能感知与导航课题组（STIN Group）依托香港大学，专注城市级非暴露空间精准可信定位。',
+        '智能空间感知与导航（STIN Group）依托香港大学，专注城市级非暴露空间精准可信定位。',
       notFoundTitle: '页面未找到',
       notFoundBody: '你访问的页面不存在，或已被移动。',
       backHome: '返回首页',
@@ -42,7 +42,7 @@ export const ui = {
       newsHeading: '最新动态',
     },
     publications: {
-      metaDescription: '时空智能感知与导航课题组的论文与专利成果。论文按三大研究方向与年份归类。',
+      metaDescription: '智能空间感知与导航的论文与专利成果。论文按三大研究方向与年份归类。',
       searchPlaceholder: '搜索论文…',
       searchAria: '搜索论文',
       yearFilterAria: '按年份筛选',
@@ -65,7 +65,7 @@ export const ui = {
       papersCount: (count: number) => `${count} 篇论文`,
     },
     projects: {
-      metaDescription: '时空智能感知与导航课题组科研项目，按三大研究方向归类。',
+      metaDescription: '智能空间感知与导航的科研项目，按三大研究方向归类。',
       heading: '项目',
       description:
         '围绕三大研究方向，课题组承担和参与多项国家自然科学基金、香港研资局、香港运输署、华为、国家电网等科研项目，并与多家机构开展合作。',
@@ -84,7 +84,7 @@ export const ui = {
       count: (total: number, active: number) => `共 ${total} 个项目 · 在研 ${active} 项`,
     },
     products: {
-      metaDescription: '时空智能感知与导航课题组的研究平台、工具与软件成果。',
+      metaDescription: '智能空间感知与导航的研究平台、工具与软件成果。',
       heading: '产品',
       description: '研究平台、工具与软件成果。',
       emptyTitle: '产品与平台正在整理中',
@@ -92,7 +92,7 @@ export const ui = {
       contactCta: '联系课题组',
     },
     patents: {
-      metaDescription: '时空智能感知与导航课题组在室内定位、多源融合与导航方向的专利成果。',
+      metaDescription: '智能空间感知与导航在室内定位、多源融合与导航方向的专利成果。',
       heading: '专利',
       description: '围绕室内定位、多源融合与导航，课题组持续开展知识产权布局。',
       patentNo: '专利号',
@@ -107,7 +107,7 @@ export const ui = {
       note: '更多专利申请与软件著作权正在整理更新。',
     },
     awards: {
-      metaDescription: '时空智能感知与导航课题组的学术获奖与荣誉。',
+      metaDescription: '智能空间感知与导航的学术获奖与荣誉。',
       heading: '获奖',
       description: '课题组在室内定位、空间信息智能与创新创业领域获得的认可。',
       issuer: '授予机构',
@@ -126,7 +126,7 @@ export const ui = {
       contact: '联系',
       more: '更多',
       contactCopy: '欢迎交流研究项目、学术合作与成果转化。',
-      brandLine: '时空智能 · 感知 · 导航',
+      brandLine: '智能空间 · 感知 · 导航',
       rights: '保留所有权利。',
     },
   },
@@ -154,7 +154,7 @@ export const ui = {
       siteName: 'STIN Group, HKU',
       homeTitle: 'STIN Group | The University of Hong Kong',
       homeDescription:
-        'The Spatiotemporal Intelligence, Sensing and Navigation Group at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
+        'The Intelligent Spatial Sensing and Navigation Group at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
       notFoundTitle: 'Page not found',
       notFoundBody: 'The page you are looking for does not exist or has been moved.',
       backHome: 'Back to home',
@@ -265,7 +265,7 @@ export const ui = {
       contact: 'Contact',
       more: 'More',
       contactCopy: 'Open to research projects, academic collaborations, and translation.',
-      brandLine: 'Spatiotemporal Intelligence · Sensing · Navigation',
+      brandLine: 'Intelligent Spatial Sensing · Navigation',
       rights: 'All rights reserved.',
     },
   },
