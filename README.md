@@ -1,6 +1,6 @@
-# 智能空间感知与导航 · 双语主页
+# 智能空间感知与导航团队 · 双语主页
 
-香港大学智能空间感知与导航（**STIN Group**）的官方双语主页。站点使用 Astro 6 构建为纯静态网站：中文位于根路径，英文位于 `/en/`。课题组宗旨为**专注城市级非暴露空间精准可信定位**。
+香港大学智能空间感知与导航团队（**STIN Team**）的官方双语主页。站点使用 Astro 6 构建为纯静态网站：中文位于根路径，英文位于 `/en/`。团队宗旨为**专注城市级非暴露空间精准可信定位**。
 
 视觉方向参考 [Mobility Science Lab](https://mobility-science-lab.com/) 的编辑式学术主页风格：酒红与暖白配色、夜景联网首屏、宽幅研究方向配图纵向版式、编号论文列表和三栏页脚。工程结构基于 [as-folio](https://github.com/dadangnh/as-folio)（MIT License）重构。
 
@@ -19,10 +19,10 @@
 
 | 栏目      | 当前内容                                                                                                                                                                                                                                                                    |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 首页      | 课题组名称与宗旨、课题组简介、PI 余跃博士介绍与经历、三大研究方向、最新论文与动态                                                                                                                                                                                           |
+| 首页      | 团队名称与宗旨、团队简介、PI 余跃博士介绍与经历、三大研究方向、最新论文与动态                                                                                                                                                                                               |
 | 论文&专利 | 96 条论文与学位论文记录（85 篇期刊论文、8 篇会议论文、2 篇书籍章节、1 篇博士学位论文），按三大方向和年份分组；论文按全列表顺序连续编号；支持搜索、年份筛选、摘要、BibTeX、原文与详情页；74 条含摘要。页面末尾展示 8 项已授权发明专利                                        |
 | 项目      | 9 项科研项目，按研究方向分组；展示资助方、编号、经费、周期、角色和状态；顶部展示合作与资助机构标识                                                                                                                                                                          |
-| 应用      | 占位页。课题组尚未提供可公开的应用 / 平台资料                                                                                                                                                                                                                               |
+| 应用      | 占位页。团队尚未提供可公开的应用 / 平台资料                                                                                                                                                                                                                                 |
 | 获奖      | 8 条记录：IPIN 2018 / 2020 Track 3 冠军、IPIN 2024 人车混合赛道冠军、2023 年日内瓦国际发明展评审团嘉许金奖、ISPRS Geospatial Week 2023 最佳研讨会论文奖、第三届全国博士后创新创业大赛海外境外（“一带一路”）赛金奖、GSCS & ICUI 2025 最佳会议论文奖、UPINLBS 2025 最佳论文奖 |
 
 三大研究方向：
@@ -51,7 +51,7 @@
 
 - `src/i18n/routing.ts`：语言类型、导航项、当前路径归一化、语言路径生成、404 语言切换。
 - `src/i18n/ui.ts`：所有界面文案的中英文（导航、页脚、论文字段、项目字段、专利、获奖、应用占位、404、SEO）。
-- `src/i18n/content.ts`：课题组名称 / 宗旨 / 简介、三大研究方向、PI 介绍、研究兴趣与经历；`Localized` 类型为 `{ zh, en }`。
+- `src/i18n/content.ts`：团队名称 / 宗旨 / 简介、三大研究方向、PI 介绍、研究兴趣与经历；`Localized` 类型为 `{ zh, en }`。
 - `src/pages/`：各路由的薄包装页；页面主体在 `src/views/`，中英文共用同一视图组件。
 - `src/layouts/Base.astro`：语言属性、SEO、hreflang、页眉页脚装配。
 
@@ -59,21 +59,21 @@
 
 ## 内容维护
 
-| 要修改的内容                                                    | 文件                                                                                                                               |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| 课题组名称、宗旨、简介、三大方向、PI 介绍、研究兴趣、经历时间线 | `src/i18n/content.ts`                                                                                                              |
-| 站点标题、描述、品牌缩写、PI 联系方式 / 职称 / 单位、社交链接   | `src/config/site.ts`                                                                                                               |
-| 导航、页脚、各页面界面文字与 SEO 描述                           | `src/i18n/ui.ts`                                                                                                                   |
-| 论文元数据、方向、链接、BibTeX 展示                             | `src/data/papers.bib`                                                                                                              |
-| 论文摘要（按 BibTeX key 索引）                                  | `src/data/publication-abstracts.ts`                                                                                                |
-| 科研项目                                                        | `src/data/projects.ts`                                                                                                             |
-| 合作与资助机构标识顺序与链接                                    | `src/data/partners.ts`                                                                                                             |
-| 专利                                                            | `src/data/patents.ts`                                                                                                              |
-| 获奖与荣誉                                                      | `src/data/awards.ts`                                                                                                               |
-| 页脚「动态 / News」                                             | `src/data/announcements.ts`                                                                                                        |
-| 应用页占位内容                                                  | `src/views/ProductsView.astro`                                                                                                     |
-| 页眉、页脚、论文浏览器、专利区、合作方标识                      | `src/components/Navbar.astro`、`Footer.astro`、`publications/PublicationBrowser.tsx`、`PatentsSection.astro`、`PartnerLogos.astro` |
-| 全局视觉样式                                                    | `src/styles/global.css`                                                                                                            |
+| 要修改的内容                                                  | 文件                                                                                                                               |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 团队名称、宗旨、简介、三大方向、PI 介绍、研究兴趣、经历时间线 | `src/i18n/content.ts`                                                                                                              |
+| 站点标题、描述、品牌缩写、PI 联系方式 / 职称 / 单位、社交链接 | `src/config/site.ts`                                                                                                               |
+| 导航、页脚、各页面界面文字与 SEO 描述                         | `src/i18n/ui.ts`                                                                                                                   |
+| 论文元数据、方向、链接、BibTeX 展示                           | `src/data/papers.bib`                                                                                                              |
+| 论文摘要（按 BibTeX key 索引）                                | `src/data/publication-abstracts.ts`                                                                                                |
+| 科研项目                                                      | `src/data/projects.ts`                                                                                                             |
+| 合作与资助机构标识顺序与链接                                  | `src/data/partners.ts`                                                                                                             |
+| 专利                                                          | `src/data/patents.ts`                                                                                                              |
+| 获奖与荣誉                                                    | `src/data/awards.ts`                                                                                                               |
+| 页脚「动态 / News」                                           | `src/data/announcements.ts`                                                                                                        |
+| 应用页占位内容                                                | `src/views/ProductsView.astro`                                                                                                     |
+| 页眉、页脚、论文浏览器、专利区、合作方标识                    | `src/components/Navbar.astro`、`Footer.astro`、`publications/PublicationBrowser.tsx`、`PatentsSection.astro`、`PartnerLogos.astro` |
+| 全局视觉样式                                                  | `src/styles/global.css`                                                                                                            |
 
 ### 论文
 
@@ -93,7 +93,7 @@
 ### 图片与字体
 
 - 首页首屏：`public/assets/img/hero-city.webp`，叠加 `hero-network.svg` 网络线条。
-- 三大方向配图：`public/assets/img/research-ai.webp`（1002 × 545）、`research-physics.webp`（2002 × 952）、`research-trust.webp`（2068 × 886）。三张图均为课题组提供的科研示意图，在首页每个研究方向下以完整宽幅图片纵向排列；方向 01 图中原“训练”标注已改为“智能解译”。
+- 三大方向配图：`public/assets/img/research-ai.webp`（1002 × 545）、`research-physics.webp`（2002 × 952）、`research-trust.webp`（2068 × 886）。三张图均为团队提供的科研示意图，在首页每个研究方向下以完整宽幅图片纵向排列；方向 01 图中原“训练”标注已改为“智能解译”。
 - 站点未使用 PI 个人照片。
 - 字体：DM Sans 自托管于 `src/assets/fonts/`（SIL OFL，许可文件随附）；中文回退到系统字体。
 - 站点图标：`public/favicon.svg`、`public/favicon.ico`。
@@ -103,14 +103,14 @@
 
 整理时点为 2026-12-29。详细核对清单见 [`CONTENT_CHECKLIST.md`](CONTENT_CHECKLIST.md)。
 
-- **论文**：Google Scholar 在此制作网络下无法稳定访问；论文清单以课题组提供的 `citations.csv`（2026-12-29，102 条）为主要参考，结合 ORCID（`0000-0003-3529-585X`）、Crossref / OpenAlex 的作者、卷期、页码与摘要，并与既有清单交叉补充。最终 96 条（85 篇期刊论文、8 篇会议论文、2 篇书籍章节、1 篇博士学位论文；约 74 条有摘要），按主题归入三个方向（AI 32 / 物理 42 / 可信 22）。该归类是初步编辑判断，建议课题组复核；Google Scholar 若仍有新增条目，可直接在 `papers.bib` 追加。
-- **citations.csv 的处理**：其中 3 条专利记录已合并到论文&专利页面底部；1 条 SSRN 预印本、1 条重复的书籍章节记录、1 条缺少年份 / 来源的条目不重复收录；另经核实，1 条与浙江大学同名作者（ORCID `0009-0006-4271-5014`）的论文不属于本课题组，亦未收录。旧清单中另有 1 条未出现在 CSV 的 COVID-19 空间分布论文（2023）予以保留。数据来源快照见 `sources/`。
-- **项目**：9 项由课题组提供。项目页的合作与资助机构标识区包含华为、字节跳动、香港研究资助局（RGC）、香港运输署、香港创新科技署（ITC）、国家自然科学基金委员会（NSFC）、香港理工大学与国家电网；标识来源见 `sources/partners.md`。新增项目为国家自然科学基金项目“非暴露空间众源异构信号智能解译定位方法研究”（2027.01–2029.12，30.00 万元）与国家电网合作项目“基于泛在北斗技术的地空两栖电力巡检机器人设计研究”（2026.03–2027.03，40 万元），均标注为在研。项目资助方按批准号 / 合作方分别标注为国家自然科学基金与国家电网有限公司，待课题组确认。华为“低密众包楼栋楼层识别技术”项目按用户说明标记为结题。
+- **论文**：Google Scholar 在此制作网络下无法稳定访问；论文清单以团队提供的 `citations.csv`（2026-12-29，102 条）为主要参考，结合 ORCID（`0000-0003-3529-585X`）、Crossref / OpenAlex 的作者、卷期、页码与摘要，并与既有清单交叉补充。最终 96 条（85 篇期刊论文、8 篇会议论文、2 篇书籍章节、1 篇博士学位论文；约 74 条有摘要），按主题归入三个方向（AI 32 / 物理 42 / 可信 22）。该归类是初步编辑判断，建议团队复核；Google Scholar 若仍有新增条目，可直接在 `papers.bib` 追加。
+- **citations.csv 的处理**：其中 3 条专利记录已合并到论文&专利页面底部；1 条 SSRN 预印本、1 条重复的书籍章节记录、1 条缺少年份 / 来源的条目不重复收录；另经核实，1 条与浙江大学同名作者（ORCID `0009-0006-4271-5014`）的论文不属于本团队，亦未收录。旧清单中另有 1 条未出现在 CSV 的 COVID-19 空间分布论文（2023）予以保留。数据来源快照见 `sources/`。
+- **项目**：9 项由团队提供。项目页的合作与资助机构标识区包含华为、字节跳动、香港研究资助局（RGC）、香港运输署、香港创新科技署（ITC）、国家自然科学基金委员会（NSFC）、香港理工大学与国家电网；标识来源见 `sources/partners.md`。新增项目为国家自然科学基金项目“非暴露空间众源异构信号智能解译定位方法研究”（2027.01–2029.12，30.00 万元）与国家电网合作项目“基于泛在北斗技术的地空两栖电力巡检机器人设计研究”（2026.03–2027.03，40 万元），均标注为在研。项目资助方按批准号 / 合作方分别标注为国家自然科学基金与国家电网有限公司，待团队确认。华为“低密众包楼栋楼层识别技术”项目按用户说明标记为结题。
 - **专利**：8 项已授权发明专利，证据来自 PolyU 机构库 / 理大深圳研究院专利页、CNIPA 全文和公开专利数据库。`CN115435782B` 已确认授权，但授权公告日未在多个公开数据库中一致确认，因此页面显示申请公布日 `2022.12.06`。
-- **获奖**：共 8 条记录。2023 年日内瓦国际发明展评审团嘉许金奖依据证书（获奖发明“Rescue AI”，证书日期 2023-04-28）；ISPRS Geospatial Week 2023 最佳研讨会论文奖依据 ISSDQ 2023 Workshop 证书（2023-09，开罗）；IPIN 2024 人车混合赛道冠军依据第十一届 IPIN 竞赛 Track 6 奖牌；第三届全国博士后创新创业大赛海外境外（“一带一路”）赛金奖依据 PDF 证书（2025-10）；GSCS & ICUI 2025 最佳会议论文奖（Merit Award）依据 ISUI 证书（2025-08）；UPINLBS 2025 最佳论文奖目前仅依据课题组提供的奖项名称收录，证书图片尚未收到，暂不填写论文题名与作者。IPIN 2020 / 2018 Track 3 冠军与 PI 简介中的其他荣誉表述来自用户提供的资料。
+- **获奖**：共 8 条记录。2023 年日内瓦国际发明展评审团嘉许金奖依据证书（获奖发明“Rescue AI”，证书日期 2023-04-28）；ISPRS Geospatial Week 2023 最佳研讨会论文奖依据 ISSDQ 2023 Workshop 证书（2023-09，开罗）；IPIN 2024 人车混合赛道冠军依据第十一届 IPIN 竞赛 Track 6 奖牌；第三届全国博士后创新创业大赛海外境外（“一带一路”）赛金奖依据 PDF 证书（2025-10）；GSCS & ICUI 2025 最佳会议论文奖（Merit Award）依据 ISUI 证书（2025-08）；UPINLBS 2025 最佳论文奖目前仅依据团队提供的奖项名称收录，证书图片尚未收到，暂不填写论文题名与作者。IPIN 2020 / 2018 Track 3 冠军与 PI 简介中的其他荣誉表述来自用户提供的资料。
 - **获奖证书文字**：证书提取文字、作者与论文题名见 [`sources/awards.md`](sources/awards.md)。
 - **应用**：暂无真实资料，当前为诚实占位页。页面文案使用“应用 / Applications”，内部继续沿用 `ProductsView`、`products` 导航键与 `/products/` 路由以保持兼容。
-- **英文课题组名**：`Intelligent Spatial Sensing and Navigation Group` 为工作译名，可在 `src/i18n/content.ts`、`src/config/site.ts`、`src/i18n/ui.ts` 和 `src/layouts/Base.astro` 中同步修改。网站继续沿用既有品牌标识 `STIN` / 简称 `STIN Group`，仓库名与站点地址保持不变。
+- **英文名称**：`Intelligent Spatial Sensing and Navigation Team` 为工作译名，可在 `src/i18n/content.ts`、`src/config/site.ts`、`src/i18n/ui.ts` 和 `src/layouts/Base.astro` 中同步修改。网站继续沿用既有品牌标识 `STIN` / 简称 `STIN Team`，仓库名与站点地址保持不变。
 
 ## 本地开发
 
@@ -144,6 +144,6 @@ yarn preview        # 预览 dist
 
 ## 许可与素材
 
-- 代码基于 [Dadang NH 的 as-folio](https://github.com/dadangnh/as-folio) 修改，遵循 MIT License（见 [`LICENSE`](LICENSE)）；页面结构、视觉系统和数据内容已为本课题组重写。
+- 代码基于 [Dadang NH 的 as-folio](https://github.com/dadangnh/as-folio) 修改，遵循 MIT License（见 [`LICENSE`](LICENSE)）；页面结构、视觉系统和数据内容已为本团队重写。
 - 首屏夜景照片来自 [Unsplash](https://images.unsplash.com/photo-1536599018102-9f803c140fc1)，遵循 Unsplash License。方向配图中沿用前版的部分同样来源于项目早期站内素材；方向 03 插画为原创。
 - [DM Sans](https://fonts.google.com/specimen/DM+Sans) 遵循 SIL Open Font License。
