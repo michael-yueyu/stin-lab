@@ -15,12 +15,12 @@ export const site = {
   base: import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, ''),
 
   title: {
-    zh: '时空智能感知与导航课题组',
-    en: 'Spatiotemporal Intelligence, Sensing and Navigation Group',
+    zh: '智能空间感知与导航',
+    en: 'Intelligent Spatial Sensing and Navigation Group',
   } satisfies Localized,
   description: {
-    zh: '时空智能感知与导航课题组（STIN Group）依托香港大学，专注城市级非暴露空间精准可信定位。',
-    en: 'The Spatiotemporal Intelligence, Sensing and Navigation Group at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
+    zh: '智能空间感知与导航（STIN Group）依托香港大学，专注城市级非暴露空间精准可信定位。',
+    en: 'The Intelligent Spatial Sensing and Navigation Group at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
   } satisfies Localized,
 
   /** 导航栏、页脚和编辑式分隔线使用的品牌缩写。 */
