@@ -1,6 +1,6 @@
 # AGENTS.md — STIN Group 双语主页
 
-面向在本仓库中工作的编码代理。这是香港大学时空智能感知与导航课题组（STIN Group）的正式双语主页，**不是**上游 as-folio 模板仓库；上游的示例内容、内容集合与大部分文档已移除。
+面向在本仓库中工作的编码代理。这是香港大学智能空间感知与导航（STIN Group）的正式双语主页，**不是**上游 as-folio 模板仓库；上游的示例内容、内容集合与大部分文档已移除。
 
 ## 技术架构
 
@@ -69,5 +69,5 @@ yarn build          # astro build + pagefind
 - `CN115435782B` 已授权但授权公告日未核实，页面显示 `applicationDate`（申请公布日）；不要改成授权日。
 - `UPINLBS 2025` 获奖条目目前仅有课题组提供的奖项名称，第五张证书图片尚未收到；论文题名与作者信息待收到证书后补充，不要自行推测。其余新获奖条目的证书提取文字见 `sources/awards.md`。
 - 上线必须设置 `ASTRO_SITE`；未设置时 canonical / OG / sitemap 使用占位域名 `https://your-domain.com`。
-- 课题组英文名称为 _Spatiotemporal Intelligence, Sensing and Navigation Group_，缩写 _STIN_、简称 _STIN Group_。
+- 课题组中文名称为 _智能空间感知与导航_，英文工作译名为 _Intelligent Spatial Sensing and Navigation Group_。网站继续沿用既有品牌标识 _STIN_ / 简称 _STIN Group_，仓库名与站点地址保持不变。
 - 当前没有真实产品资料；产品页占位。
