@@ -15,7 +15,7 @@ export interface Project {
   role: ProjectRole;
 }
 
-/** 课题组科研项目。修改/新增项目时，直接编辑本数组。 */
+/** 团队科研项目。修改/新增项目时，直接编辑本数组。 */
 export const projects: Project[] = [
   {
     id: 'rgc-grf-trajectory-uncertainty',

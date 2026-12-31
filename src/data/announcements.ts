@@ -10,8 +10,8 @@ export const announcements: Announcement[] = [
   {
     date: '2026-12-28',
     title: {
-      zh: '课题组双语主页全新上线',
-      en: 'The group’s bilingual website is now live',
+      zh: '团队双语主页全新上线',
+      en: 'The team’s bilingual website is now live',
     },
   },
   {
