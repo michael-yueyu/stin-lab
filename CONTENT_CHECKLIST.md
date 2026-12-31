@@ -18,7 +18,7 @@
 
 - [x] **正式域名**：已设置 `ASTRO_SITE=https://michael-yueyu.github.io`、`ASTRO_BASE=/stin-lab`，部署于 [GitHub Pages](https://michael-yueyu.github.io/stin-lab/)。
 - [x] **单位与职称**：单位已改为香港大学城市规划及设计系，职称为助理教授（研究）/ Research Assistant Professor，邮箱为 `yueyu08@hku.hk`；简介与经历时间线已按用户提供内容更新。香港大学办公地址 / 房间号尚未提供，页面暂未显示办公室。
-- [x] **英文课题组名与缩写**：_Spatiotemporal Intelligence, Sensing and Navigation Group_，缩写 _STIN_、简称 _STIN Group_。如需修改，请同步更新 `src/i18n/content.ts`、`src/config/site.ts`、`src/i18n/ui.ts`、`src/layouts/Base.astro`。
+- [x] **课题组名称**：中文正式名称为 _智能空间感知与导航_，英文工作译名为 _Intelligent Spatial Sensing and Navigation Group_。网站继续沿用既有品牌标识 _STIN_ / 简称 _STIN Group_，仓库名与站点地址保持不变。如需修改，请同步更新 `src/i18n/content.ts`、`src/config/site.ts`、`src/i18n/ui.ts`。
 - [ ] **论文清单与分类**：已以 2026-12-29 提供的 `citations.csv` 为主要参考，最终 96 条（处理明细见 [`sources/README.md`](sources/README.md)）。请复核三个方向的归类（AI 32 / 物理 42 / 可信 22），尤其是器件、城市应用等跨学科条目。
 - [ ] **论文摘要与链接**：74 条有摘要（主要来自 OpenAlex）；其余 22 条可在 `src/data/publication-abstracts.ts` 补充摘要，或在 `papers.bib` 补 `doi` / `url` / `pdf`。6 篇早期论文（2017–2019）与学位论文未检索到 DOI。
 - [ ] **专利**：核对 8 项已授权专利的发明人排序、权利人名称与年份；`CN115435782B` 的授权公告日尚未核实，当前显示申请公布日 `2022.12.06`。另有约 8 件公开申请与软件著作权未列入。按用户要求，专利区不再显示“已核实 8 项”数量标签。
