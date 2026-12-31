@@ -4,7 +4,7 @@ export const ui = {
       home: '首页',
       publications: '论文&专利',
       projects: '项目',
-      products: '产品',
+      products: '应用',
       awards: '获奖',
     },
     a11y: {
@@ -40,6 +40,7 @@ export const ui = {
       viewPapers: '相关论文',
       viewProjects: '相关项目',
       newsHeading: '最新动态',
+      researchHeading: '研究方向',
     },
     publications: {
       metaDescription: '智能空间感知与导航的论文与专利成果。论文按三大研究方向与年份归类。',
@@ -85,9 +86,9 @@ export const ui = {
     },
     products: {
       metaDescription: '智能空间感知与导航的研究平台、工具与软件成果。',
-      heading: '产品',
+      heading: '应用',
       description: '研究平台、工具与软件成果。',
-      emptyTitle: '产品与平台正在整理中',
+      emptyTitle: '应用与平台正在整理中',
       emptyBody: '课题组的研究平台、工具与软件成果将陆续发布。欢迎通过邮件交流合作与成果转化。',
       contactCta: '联系课题组',
     },
@@ -135,7 +136,7 @@ export const ui = {
       home: 'Home',
       publications: 'Publications & Patents',
       projects: 'Projects',
-      products: 'Products',
+      products: 'Applications',
       awards: 'Awards',
     },
     a11y: {
@@ -171,6 +172,7 @@ export const ui = {
       viewPapers: 'Related Papers',
       viewProjects: 'Related Projects',
       newsHeading: 'Latest News',
+      researchHeading: 'Research Directions',
     },
     publications: {
       metaDescription:
@@ -219,12 +221,12 @@ export const ui = {
       count: (total: number, active: number) => `${total} projects · ${active} active`,
     },
     products: {
-      metaDescription: 'Research platforms, tools, and software from STIN Group.',
-      heading: 'Products',
-      description: 'Research platforms, tools, and software from the group.',
-      emptyTitle: 'Products and platforms are on the way',
+      metaDescription: 'Applications, research platforms, tools, and software from STIN Group.',
+      heading: 'Applications',
+      description: 'Applications, research platforms, tools, and software from the group.',
+      emptyTitle: 'Applications and platforms are on the way',
       emptyBody:
-        'Research platforms, tools, and software from the group will be published here. Please get in touch to discuss collaboration or translation.',
+        'Applications, research platforms, tools, and software from the group will be published here. Please get in touch to discuss collaboration or translation.',
       contactCta: 'Contact the Group',
     },
     patents: {
