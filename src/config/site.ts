@@ -5,7 +5,7 @@ type Localized = Record<Lang, string>;
 /**
  * 站点基础配置
  *
- * 课题组介绍、研究方向、个人经历等正文位于 `src/i18n/content.ts`；
+ * 团队介绍、研究方向、个人经历等正文位于 `src/i18n/content.ts`；
  * 论文位于 `src/data/papers.bib`；项目、专利、获奖位于 `src/data/`。
  */
 export const site = {
@@ -15,12 +15,12 @@ export const site = {
   base: import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, ''),
 
   title: {
-    zh: '智能空间感知与导航',
-    en: 'Intelligent Spatial Sensing and Navigation Group',
+    zh: '智能空间感知与导航团队',
+    en: 'Intelligent Spatial Sensing and Navigation Team',
   } satisfies Localized,
   description: {
-    zh: '智能空间感知与导航（STIN Group）依托香港大学，专注城市级非暴露空间精准可信定位。',
-    en: 'The Intelligent Spatial Sensing and Navigation Group at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
+    zh: '智能空间感知与导航团队（STIN Team）依托香港大学，专注城市级非暴露空间精准可信定位。',
+    en: 'The Intelligent Spatial Sensing and Navigation Team at The University of Hong Kong advances precise and trustworthy positioning in urban non-exposed spaces.',
   } satisfies Localized,
 
   /** 导航栏、页脚和编辑式分隔线使用的品牌缩写。 */
