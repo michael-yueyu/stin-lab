@@ -1,6 +1,6 @@
-# 时空智能感知与导航课题组 · 双语主页
+# 智能空间感知与导航 · 双语主页
 
-香港大学时空智能感知与导航课题组（**STIN Group**）的官方双语主页。站点使用 Astro 6 构建为纯静态网站：中文位于根路径，英文位于 `/en/`。课题组宗旨为**专注城市级非暴露空间精准可信定位**。
+香港大学智能空间感知与导航（**STIN Group**）的官方双语主页。站点使用 Astro 6 构建为纯静态网站：中文位于根路径，英文位于 `/en/`。课题组宗旨为**专注城市级非暴露空间精准可信定位**。
 
 视觉方向参考 [Mobility Science Lab](https://mobility-science-lab.com/) 的编辑式学术主页风格：酒红与暖白配色、夜景联网首屏、圆形研究方向配图交错版式、编号论文列表和三栏页脚。工程结构基于 [as-folio](https://github.com/dadangnh/as-folio)（MIT License）重构。
 
@@ -110,7 +110,7 @@
 - **获奖**：共 8 条记录。2023 年日内瓦国际发明展评审团嘉许金奖依据证书（获奖发明“Rescue AI”，证书日期 2023-04-28）；ISPRS Geospatial Week 2023 最佳研讨会论文奖依据 ISSDQ 2023 Workshop 证书（2023-09，开罗）；IPIN 2024 人车混合赛道冠军依据第十一届 IPIN 竞赛 Track 6 奖牌；第三届全国博士后创新创业大赛海外境外（“一带一路”）赛金奖依据 PDF 证书（2025-10）；GSCS & ICUI 2025 最佳会议论文奖（Merit Award）依据 ISUI 证书（2025-08）；UPINLBS 2025 最佳论文奖目前仅依据课题组提供的奖项名称收录，证书图片尚未收到，暂不填写论文题名与作者。IPIN 2020 / 2018 Track 3 冠军与 PI 简介中的其他荣誉表述来自用户提供的资料。
 - **获奖证书文字**：证书提取文字、作者与论文题名见 [`sources/awards.md`](sources/awards.md)。
 - **产品**：暂无真实资料，当前为诚实占位页。
-- **英文课题组名**：`Spatiotemporal Intelligence, Sensing and Navigation Group`（缩写 `STIN`、简称 `STIN Group`）为工作译名，可在 `src/i18n/content.ts`、`src/config/site.ts`、`src/i18n/ui.ts` 和 `src/layouts/Base.astro` 中同步修改。
+- **英文课题组名**：`Intelligent Spatial Sensing and Navigation Group` 为工作译名，可在 `src/i18n/content.ts`、`src/config/site.ts`、`src/i18n/ui.ts` 和 `src/layouts/Base.astro` 中同步修改。网站继续沿用既有品牌标识 `STIN` / 简称 `STIN Group`，仓库名与站点地址保持不变。
 
 ## 本地开发
 
