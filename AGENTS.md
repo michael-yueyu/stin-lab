@@ -21,8 +21,8 @@
 2. **保持页面与数据驱动**：论文、项目、专利、获奖从 `src/data/` 读取。不要在组件中硬编码人物、论文、奖项或年份。
 3. **不编造事实**：专利、论文、获奖必须来自可指出处。无法核实的日期宁可不写，或用准确的字段（如 `applicationDate`）表达，注释说明情况。
 4. **隐私**：不使用 PI 个人照片；不新增手机号、出生年月、政治面貌、籍贯等敏感个人信息。公开邮箱与办公室沿用 `src/config/site.ts`。
-5. **视觉延续**：酒红 + 暖白、DM Sans、夜景联网首屏、圆形方向图、编号论文列表、三栏酒红页脚。不要恢复通用博客、松石绿或旧模板 demo 版块。
-6. **产品页现状**：`src/views/ProductsView.astro` 是诚实占位，用户尚未提供真实产品；不要用虚构产品填充。
+5. **视觉延续**：酒红 + 暖白、DM Sans、夜景联网首屏、宽幅研究方向配图纵向排布、编号论文列表、三栏酒红页脚。不要恢复通用博客、松石绿或旧模板 demo 版块。
+6. **应用页现状**：`src/views/ProductsView.astro` 是诚实占位，用户尚未提供真实应用 / 平台资料；不要用虚构内容填充。页面文案统一使用“应用 / Applications”，内部导航键与 `/products/` 路由为兼容旧链接继续保留。
 7. **不要手改 `dist/`、`.astro/`、`node_modules/`、`yarn.lock`**。不要提交 `dist/`（构建产物）。
 8. **404 / 错误页**没有双语对应页：语言切换按钮应回到对应语言首页（`Base.astro` 通过 `noindex` 传入 `switchPath="/"`）。改 `Base` / `Navbar` 时保留此行为。
 9. **BibTeX**：`papers.bib` 中的站内字段 `direction`、`bibtex_show` 等会由 `getCleanBibtex` 从复制结果中剔除；新增站内字段时同步更新 `src/utils/bibtex.ts` 的 `BIBTEX_INTERNAL_FIELDS`。
@@ -70,4 +70,4 @@ yarn build          # astro build + pagefind
 - `UPINLBS 2025` 获奖条目目前仅有课题组提供的奖项名称，第五张证书图片尚未收到；论文题名与作者信息待收到证书后补充，不要自行推测。其余新获奖条目的证书提取文字见 `sources/awards.md`。
 - 上线必须设置 `ASTRO_SITE`；未设置时 canonical / OG / sitemap 使用占位域名 `https://your-domain.com`。
 - 课题组中文名称为 _智能空间感知与导航_，英文工作译名为 _Intelligent Spatial Sensing and Navigation Group_。网站继续沿用既有品牌标识 _STIN_ / 简称 _STIN Group_，仓库名与站点地址保持不变。
-- 当前没有真实产品资料；产品页占位。
+- 当前没有真实应用资料；应用页（内部沿用 `ProductsView`、`products` 导航键与 `/products/` 路由）为占位。
