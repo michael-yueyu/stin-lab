@@ -30,6 +30,8 @@ export interface ResearchDirection {
   title: Localized;
   description: Localized;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: Localized;
 }
 
@@ -45,10 +47,12 @@ export const directions: ResearchDirection[] = [
       zh: '面向众源众包信号，利用人工智能方法完成信号特征解译、导航库构建与精准定位。',
       en: 'Turning crowdsourced and crowdsensing signals into interpretable features, navigation databases, and accurate location estimates with AI.',
     },
-    image: '/assets/img/direction-ai.webp',
+    image: '/assets/img/research-ai.webp',
+    imageWidth: 1002,
+    imageHeight: 545,
     imageAlt: {
-      zh: '众源信号与声学感知示意图',
-      en: 'Signal and acoustic sensing illustration',
+      zh: 'AI驱动下的众源众包信号智能解译定位示意图',
+      en: 'Diagram of AI-driven intelligent interpretation and localization from crowdsourced signals',
     },
   },
   {
@@ -62,10 +66,12 @@ export const directions: ResearchDirection[] = [
       zh: '融合物理模型与人工智能，研究多源自主协同定位、连续导航与未知空间探索。',
       en: 'Fusing physical models with AI for multi-source collaborative localization, continuous navigation, and exploration of unknown spaces.',
     },
-    image: '/assets/img/direction-physics.webp',
+    image: '/assets/img/research-physics.webp',
+    imageWidth: 2002,
+    imageHeight: 952,
     imageAlt: {
-      zh: '路径规划与空间探索示意图',
-      en: 'Path planning and spatial exploration illustration',
+      zh: '从 PDR/VDR 到 X-DR 的协同定位与智能导航示意图',
+      en: 'Diagram of collaborative localization and intelligent navigation from PDR/VDR to X-DR',
     },
   },
   {
@@ -79,10 +85,12 @@ export const directions: ResearchDirection[] = [
       zh: '研究时空轨迹与空间数据的质量评估、不确定性建模和可信决策，让定位与空间智能可靠可用。',
       en: 'Modeling the quality, uncertainty, and trustworthiness of spatial and trajectory data for reliable positioning and spatial intelligence.',
     },
-    image: '/assets/img/direction-trust.webp',
+    image: '/assets/img/research-trust.webp',
+    imageWidth: 2068,
+    imageHeight: 886,
     imageAlt: {
-      zh: '空间数据分析示意图',
-      en: 'Spatial data analytics illustration',
+      zh: '物理模型与深度学习双驱动的轨迹误差与可信区间示意图',
+      en: 'Diagram of a physics- and deep-learning dual-driven model showing trajectory error and a trustworthy interval',
     },
   },
 ];
