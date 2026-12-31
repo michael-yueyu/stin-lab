@@ -5,11 +5,11 @@ export type DirectionId = 'ai' | 'physics' | 'trust';
 
 export const lab = {
   name: {
-    zh: '时空智能感知与导航课题组',
-    en: 'Spatiotemporal Intelligence, Sensing and Navigation Group',
+    zh: '智能空间感知与导航',
+    en: 'Intelligent Spatial Sensing and Navigation Group',
   },
   shortName: {
-    zh: '时空智能感知与导航课题组',
+    zh: '智能空间感知与导航',
     en: 'STIN Group',
   },
   heroSubtitle: {
@@ -18,8 +18,8 @@ export const lab = {
   },
   about: [
     {
-      zh: '时空智能感知与导航课题组（STIN Group）依托香港大学，专注城市级非暴露空间的精准可信定位。课题组围绕三大研究方向，融合人工智能、物理建模、多源感知与空间数据分析，构建从信号解译、协同定位到可信决策的完整研究链条。',
-      en: 'Based at The University of Hong Kong, the Spatiotemporal Intelligence, Sensing and Navigation Group (STIN Group) focuses on precise and trustworthy positioning in urban non-exposed spaces. Across three research directions, the group integrates artificial intelligence, physical modelling, multi-source sensing, and spatial data analytics to build a research pipeline from signal interpretation and collaborative localization to trustworthy decision-making.',
+      zh: '智能空间感知与导航（STIN Group）依托香港大学，专注城市级非暴露空间的精准可信定位。课题组围绕三大研究方向，融合人工智能、物理建模、多源感知与空间数据分析，构建从信号解译、协同定位到可信决策的完整研究链条。',
+      en: 'Based at The University of Hong Kong, the Intelligent Spatial Sensing and Navigation Group (STIN Group) focuses on precise and trustworthy positioning in urban non-exposed spaces. Across three research directions, the group integrates artificial intelligence, physical modelling, multi-source sensing, and spatial data analytics to build a research pipeline from signal interpretation and collaborative localization to trustworthy decision-making.',
     },
   ],
 } as const;
