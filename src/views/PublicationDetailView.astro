@@ -55,7 +55,7 @@ const annotation = entry.fields.annotation;
 const additionalInfo = entry.fields.additional_info;
 const pdfDir = withBase('/assets/pdf/');
 const selfName = 'Yue Yu';
-const selfNames = new Set([selfName, '余跃']);
+const selfNames = new Set([selfName, '余躍']);
 
 const pdfHref = pdfPath
   ? pdfPath.startsWith('http')
@@ -80,7 +80,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
   headline: title,
-  inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+  inLanguage: lang === 'zh' ? 'zh-HK' : 'en',
   author: authorList.map((name) => ({ '@type': 'Person', name })),
   ...(yearStr ? { datePublished: yearStr } : {}),
   ...(venue ? { isPartOf: { '@type': 'Periodical', name: venue } } : {}),
@@ -253,7 +253,7 @@ const hasLinks = !!(
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {lang === 'zh' ? '补充材料' : 'Supplementary'}
+                  {lang === 'zh' ? '補充材料' : 'Supplementary'}
                 </a>
               )}
               {slidesHref && (
@@ -263,7 +263,7 @@ const hasLinks = !!(
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {lang === 'zh' ? '幻灯片' : 'Slides'}
+                  {lang === 'zh' ? '幻燈片' : 'Slides'}
                 </a>
               )}
               {posterHref && (
@@ -273,17 +273,17 @@ const hasLinks = !!(
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {lang === 'zh' ? '海报' : 'Poster'}
+                  {lang === 'zh' ? '海報' : 'Poster'}
                 </a>
               )}
               {video && (
                 <a class="btn btn--outline" href={video} target="_blank" rel="noopener noreferrer">
-                  {lang === 'zh' ? '视频' : 'Video'}
+                  {lang === 'zh' ? '視頻' : 'Video'}
                 </a>
               )}
               {code && (
                 <a class="btn btn--outline" href={code} target="_blank" rel="noopener noreferrer">
-                  {lang === 'zh' ? '代码' : 'Code'}
+                  {lang === 'zh' ? '代碼' : 'Code'}
                 </a>
               )}
               {blog && (
