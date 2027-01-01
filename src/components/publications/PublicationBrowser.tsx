@@ -81,7 +81,7 @@ export function PublicationBrowser({
   lang,
 }: Props) {
   const t = ui[lang].publications;
-  const selfNames = new Set([selfName, selfName === 'Yue Yu' ? '余跃' : ''].filter(Boolean));
+  const selfNames = new Set([selfName, selfName === 'Yue Yu' ? '余躍' : ''].filter(Boolean));
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('all');
   const [openAbstracts, setOpenAbstracts] = useState<Set<string>>(new Set());
