@@ -66,8 +66,8 @@ function isActive(href: string): boolean {
         <a
           href={zhHref}
           class:list={[{ active: lang === 'zh' }]}
-          lang="zh-CN"
-          hreflang="zh-CN"
+          lang="zh-HK"
+          hreflang="zh-HK"
           aria-label={t.a11y.chinese}
         >
           中
@@ -114,7 +114,7 @@ function isActive(href: string): boolean {
       })
     }
     <div class="mobile-lang" role="group" aria-label={t.a11y.languageSwitch}>
-      <a href={zhHref} class:list={[{ active: lang === 'zh' }]} lang="zh-CN">中文</a>
+      <a href={zhHref} class:list={[{ active: lang === 'zh' }]} lang="zh-HK">繁體中文</a>
       <a href={enHref} class:list={[{ active: lang === 'en' }]} lang="en">English</a>
     </div>
   </nav>
@@ -140,7 +140,7 @@ function isActive(href: string): boolean {
       toggle.setAttribute(
         'aria-label',
         isOpen
-          ? openLabel.replace(/Open|打开/, (match) => (match === 'Open' ? 'Close' : '关闭'))
+          ? openLabel.replace(/Open|打開/, (match) => (match === 'Open' ? 'Close' : '關閉'))
           : openLabel,
       );
       document.body.style.overflow = isOpen ? 'hidden' : '';
