@@ -13,4 +13,4 @@
 | 香港理工大学 / PolyU              | `polyu.png`                | [PolyU 官方网站](https://www.polyu.edu.hk/en/) 页眉标识 `main-logo-3x.png`                                                                                                                         |
 | 国家电网 / State Grid             | `state-grid.jpg`           | [国网四川省电力公司官网页面](http://www.sc.sgcc.com.cn/html/main/col75/2012-05/29/20120529094637633733959_1.html) 所用的“国家电网 / STATE GRID”标识                                                |
 
-如果团队提供单独的 RGC 标识或更新版机构标识，可直接替换同名文件，无需修改页面代码。添加或删除机构时请同步编辑 `src/data/partners.ts`。
+如果工作室提供单独的 RGC 标识或更新版机构标识，可直接替换同名文件，无需修改页面代码。添加或删除机构时请同步编辑 `src/data/partners.ts`。
