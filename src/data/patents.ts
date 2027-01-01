@@ -7,9 +7,9 @@ export interface Patent {
   inventors: Localized;
   patentNumber: string;
   publicationNumber: string;
-  /** 授权公告日（B 文献）。 */
+  /** 授權公告日（B 文獻）。 */
   grantDate?: string;
-  /** 申请公布日（A 文献）；仅用于授权公告日尚未核实的已授权专利。 */
+  /** 申請公佈日（A 文獻）；僅用於授權公告日尚未核實的已授權專利。 */
   applicationDate?: string;
   assignee: Localized;
   status: 'granted';
@@ -17,20 +17,20 @@ export interface Patent {
 }
 
 /**
- * 已授权专利，按授权公告日倒序；授权公告日尚未核实的按申请公布日排列。
+ * 已授權專利，按授權公告日倒序；授權公告日尚未核實的按申請公佈日排列。
  *
- * 来源：PolyU 机构库 / 理大深圳研究院专利页、CNIPA 专利全文、
- * 公开专利数据库（Google Patents / PatentGuru / 天眼查等）。
+ * 來源：PolyU 機構庫 / 理大深圳研究院專利頁、CNIPA 專利全文、
+ * 公開專利數據庫（Google Patents / PatentGuru / 天眼查等）。
  */
 export const patents: Patent[] = [
   {
     id: 'cn115752447b',
     title: {
-      zh: '针对行人连续轨迹的不确定性区域获取方法及相关设备',
+      zh: '針對行人連續軌跡的不確定性區域獲取方法及相關設備',
       en: 'Method and related equipment for acquiring the uncertainty region of continuous pedestrian trajectories',
     },
     inventors: {
-      zh: '史文中、余跃',
+      zh: '史文中、余躍',
       en: 'Wenzhong Shi, Yue Yu',
     },
     patentNumber: 'ZL202211344854.2',
@@ -46,11 +46,11 @@ export const patents: Patent[] = [
   {
     id: 'cn115420291b',
     title: {
-      zh: '一种大范围室内场景下的多源融合定位方法及装置',
+      zh: '一種大範圍室內場景下的多源融合定位方法及裝置',
       en: 'Multi-source fusion positioning method and device for large-scale indoor scenes',
     },
     inventors: {
-      zh: '史文中、余跃',
+      zh: '史文中、余躍',
       en: 'Wenzhong Shi, Yue Yu',
     },
     patentNumber: 'ZL202211040328.7',
@@ -66,22 +66,22 @@ export const patents: Patent[] = [
   {
     id: 'cn114353787b',
     title: {
-      zh: '一种多源融合定位方法',
+      zh: '一種多源融合定位方法',
       en: 'Multi-source fusion positioning method',
     },
     subtitle: {
-      zh: '一种新型的 Wi-Fi 精密测距、指纹、微传感器多源融合定位方法',
+      zh: '一種新型的 Wi-Fi 精密測距、指紋、微傳感器多源融合定位方法',
       en: 'A novel multi-source fusion positioning method integrating Wi-Fi ranging, fingerprinting, and micro-sensors',
     },
     inventors: {
-      zh: '史文中、余跃',
+      zh: '史文中、余躍',
       en: 'Wenzhong Shi, Yue Yu',
     },
     patentNumber: 'ZL202111482055.7',
     publicationNumber: 'CN114353787B',
     grantDate: '2024.05.10',
     assignee: {
-      zh: '理大产学研基地（深圳）有限公司',
+      zh: '理大產學研基地（深圳）有限公司',
       en: 'PolyU Industry-Academia-Research Base (Shenzhen) Co., Ltd.',
     },
     status: 'granted',
@@ -90,18 +90,18 @@ export const patents: Patent[] = [
   {
     id: 'cn114383605b',
     title: {
-      zh: '基于 MEMS 传感器和稀疏地标点的室内定位及优化方法',
+      zh: '基於 MEMS 傳感器和稀疏地標點的室內定位及優化方法',
       en: 'Indoor positioning and optimization method based on MEMS sensors and sparse landmarks',
     },
     inventors: {
-      zh: '史文中、余跃',
+      zh: '史文中、余躍',
       en: 'Wenzhong Shi, Yue Yu',
     },
     patentNumber: 'ZL202111470294.0',
     publicationNumber: 'CN114383605B',
     grantDate: '2024.04.02',
     assignee: {
-      zh: '理大产学研基地（深圳）有限公司',
+      zh: '理大產學研基地（深圳）有限公司',
       en: 'PolyU Industry-Academia-Research Base (Shenzhen) Co., Ltd.',
     },
     status: 'granted',
@@ -110,18 +110,18 @@ export const patents: Patent[] = [
   {
     id: 'cn113608249b',
     title: {
-      zh: '一种室内外无缝定位及导航库自构建方法',
+      zh: '一種室內外無縫定位及導航庫自構建方法',
       en: 'Indoor and outdoor seamless positioning and navigation library self-construction method',
     },
     inventors: {
-      zh: '史文中、余跃',
+      zh: '史文中、余躍',
       en: 'Wenzhong Shi, Yue Yu',
     },
     patentNumber: 'ZL202110805104.X',
     publicationNumber: 'CN113608249B',
     grantDate: '2024.01.12',
     assignee: {
-      zh: '香港理工大学深圳研究院',
+      zh: '香港理工大學深圳研究院',
       en: 'PolyU Shenzhen Research Institute',
     },
     status: 'granted',
@@ -130,16 +130,16 @@ export const patents: Patent[] = [
   {
     id: 'cn115435782b',
     title: {
-      zh: '一种多源信息约束下的抗干扰位置估计方法及装置',
+      zh: '一種多源信息約束下的抗干擾位置估計方法及裝置',
       en: 'Anti-interference position estimation method and device under multi-source information constraints',
     },
     inventors: {
-      zh: '史文中、余跃',
+      zh: '史文中、余躍',
       en: 'Wenzhong Shi, Yue Yu',
     },
     patentNumber: 'ZL202211047449.4',
     publicationNumber: 'CN115435782B',
-    // 该专利已获授权（B 文献），但公开数据库中授权公告日不一致，页面保守显示申请公布日。
+    // 該專利已獲授權（B 文獻），但公開數據庫中授權公告日不一致，頁面保守顯示申請公佈日。
     applicationDate: '2022.12.06',
     assignee: {
       zh: '卓宇智能科技有限公司',
@@ -151,18 +151,18 @@ export const patents: Patent[] = [
   {
     id: 'cn112923922b',
     title: {
-      zh: '一种计步和确定行人的位置信息的方法、系统及存储介质',
+      zh: '一種計步和確定行人的位置信息的方法、系統及存儲介質',
       en: 'Method, system, and storage medium for counting steps and determining pedestrian position information',
     },
     inventors: {
-      zh: '史文中、包胜、余跃',
+      zh: '史文中、包勝、余躍',
       en: 'Wenzhong Shi, Sheng Bao, Yue Yu',
     },
     patentNumber: 'ZL202110241308.5',
     publicationNumber: 'CN112923922B',
     grantDate: '2022.01.25',
     assignee: {
-      zh: '香港理工大学深圳研究院',
+      zh: '香港理工大學深圳研究院',
       en: 'PolyU Shenzhen Research Institute',
     },
     status: 'granted',
@@ -171,18 +171,18 @@ export const patents: Patent[] = [
   {
     id: 'cn112188405b',
     title: {
-      zh: '一种基于智能手机的安全距离感知与追溯系统及方法',
+      zh: '一種基於智能手機的安全距離感知與追溯系統及方法',
       en: 'Smartphone-based safe-distance sensing and tracing system and method',
     },
     inventors: {
-      zh: '陈锐志、郑星雨、吴德文、余跃、闫科',
+      zh: '陳鋭志、鄭星雨、吳德文、余躍、閆科',
       en: 'Ruizhi Chen, Xingyu Zheng, Dewen Wu, Yue Yu, Ke Yan',
     },
     patentNumber: 'ZL202011045749.X',
     publicationNumber: 'CN112188405B',
     grantDate: '2021.07.13',
     assignee: {
-      zh: '武汉大学',
+      zh: '武漢大學',
       en: 'Wuhan University',
     },
     status: 'granted',
