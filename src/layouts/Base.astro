@@ -29,7 +29,7 @@ const {
 } = Astro.props;
 
 const t = ui[lang];
-const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
+const htmlLang = lang === 'zh' ? 'zh-HK' : 'en';
 // Strip base and the other language's prefix to build hreflang URLs.
 const base = site.base;
 const { path: logicalPath } = getRouteInfo(Astro.url.pathname, base);
@@ -47,7 +47,7 @@ const orgJsonLd = isHome
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: lab.name[lang],
-      alternateName: 'STIN Team',
+      alternateName: 'STIN Studio',
       url: site.url,
       email: site.author.email,
       founder: {
@@ -57,7 +57,7 @@ const orgJsonLd = isHome
       },
       parentOrganization: {
         '@type': 'CollegeOrUniversity',
-        name: lang === 'zh' ? '香港大学' : 'The University of Hong Kong',
+        name: lang === 'zh' ? '香港大學' : 'The University of Hong Kong',
       },
     })
   : null;
@@ -74,7 +74,7 @@ const orgJsonLd = isHome
     {
       !noindex && (
         <>
-          <link rel="alternate" hreflang="zh-CN" href={zhURL} />
+          <link rel="alternate" hreflang="zh-HK" href={zhURL} />
           <link rel="alternate" hreflang="en" href={enURL} />
           <link rel="alternate" hreflang="x-default" href={zhURL} />
         </>
@@ -92,7 +92,7 @@ const orgJsonLd = isHome
           <meta property="og:description" content={description} />
           <meta property="og:url" content={canonicalURL} />
           <meta property="og:type" content="website" />
-          <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+          <meta property="og:locale" content={lang === 'zh' ? 'zh_HK' : 'en_US'} />
           {ogImage && <meta property="og:image" content={ogImage} />}
           <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
           <meta name="twitter:title" content={title} />
