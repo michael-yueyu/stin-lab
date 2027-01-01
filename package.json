@@ -1,8 +1,8 @@
 {
   "name": "stin-lab-website",
-  "description": "智能空间感知与导航团队（STIN Team）双语主页",
+  "description": "智能空間感知與導航工作室（STIN Studio）雙語主頁",
   "version": "1.0.0",
-  "author": "STIN Team, The University of Hong Kong",
+  "author": "STIN Studio, The University of Hong Kong",
   "keywords": [
     "astro",
     "lab-website",
